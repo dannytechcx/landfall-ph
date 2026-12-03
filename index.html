@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Philippines Capture Plan for Landfall | Independent analysis</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--ink:#10202f;--mute:#5b6b7a;--line:#dfe3e6;--bg:#f7f5f0;--card:#fff;--sea:#0b6e8a;--sea2:#e3f1f4;--coral:#c2553b;--coral2:#fbe9e4;--sand:#b98a2f;--sand2:#f8efd9;--leaf:#3d7a4f;--leaf2:#e4f1e7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style",serif;line-height:1.2;margin:0}
+a{color:var(--sea)}
+header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:1000}
+.bar{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.brand{font-family:Georgia,serif;font-size:18px;flex:1;min-width:220px}
+.brand small{display:block;font:12px system-ui,sans-serif;color:#a9bccb;margin-top:2px}
+.tabs{display:flex;gap:6px}
+.tabs button{font:600 14px system-ui,sans-serif;padding:8px 16px;border-radius:999px;border:1px solid #3a4c5e;background:transparent;color:#d5e0e8;cursor:pointer}
+.tabs button[aria-selected=true]{background:#fff;color:var(--ink);border-color:#fff}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
+.view[hidden]{display:none}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
+.hero h1{font-size:30px;margin-bottom:12px}
+.hero p{max-width:820px;margin:0 0 10px}
+.kicker{font:700 12px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sea);margin-bottom:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:18px}
+.stat{background:var(--bg);border-radius:10px;padding:14px}
+.stat b{display:block;font:700 22px Georgia,serif}
+.stat span{font-size:13px;color:var(--mute)}
+.warn{background:var(--coral2);border-left:4px solid var(--coral);border-radius:8px;padding:12px 14px;margin-top:16px;font-size:15px}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 6px}
+.jump a{font:600 13px system-ui,sans-serif;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+section{margin-top:34px;scroll-margin-top:80px}
+section>h2{font-size:24px;margin-bottom:6px}
+.lead{color:var(--mute);margin:0 0 14px;max-width:820px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{font-size:17px;margin-bottom:8px}
+.card ul{margin:0;padding-left:18px}.card li{margin:6px 0}.card p{margin:0 0 8px}
+.num{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font:700 13px system-ui;align-items:center;justify-content:center;margin-right:8px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0}
+summary{cursor:pointer;padding:14px 18px;font-weight:650;list-style:none;display:flex;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";margin-left:auto;font-size:20px;color:var(--mute)}
+details[open] summary:after{content:"\2212"}
+.body{padding:0 18px 16px}.body ul{margin:0;padding-left:18px}.body li{margin:7px 0}.body p{margin:0 0 10px}
+.tool{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:6px}
+.tool div{border-radius:10px;padding:14px;font-size:15px}
+.tool h4{margin:0 0 6px;font:700 13px system-ui;letter-spacing:.06em;text-transform:uppercase}
+.tool ul{margin:0;padding-left:17px}.tool li{margin:6px 0}
+.t1{background:var(--leaf2)}.t1 h4{color:var(--leaf)}.t2{background:var(--sea2)}.t2 h4{color:var(--sea)}
+.t3{background:var(--sand2)}.t3 h4{color:#8a6416}.t4{background:var(--coral2)}.t4 h4{color:var(--coral)}
+.road{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.ph{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;position:relative}
+.ph b{display:block}.ph i{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-bottom:8px}
+.ph ul{margin:0;padding-left:16px;font-size:14px}
+.gate{margin-top:10px;font-size:13px;border-top:1px dashed var(--line);padding-top:8px}
+.gate span{display:inline-block;width:10px;height:10px;transform:rotate(45deg);border:2px solid var(--mute);margin-right:8px}
+.gate.key{color:var(--sea);font-weight:650}.gate.key span{border-color:var(--sea);background:var(--sea2)}
+ol.risks{margin:0;padding-left:20px}ol.risks li{margin:9px 0}
+.src{font-size:14px;columns:2;column-gap:28px}.src p{margin:0 0 6px;break-inside:avoid}
+footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--mute);font-size:13px}
+/* map */
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:14px;height:calc(100vh - 215px);min-height:560px}
+#map{border-radius:12px;border:1px solid var(--line);background:#cfe3ea;height:100%}
+.panel{display:flex;flex-direction:column;min-height:0}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.filters button{font:600 12.5px system-ui;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--ink)}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+#detail{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;font-size:14.5px}
+#detail h3{font-size:17px;margin-bottom:2px}#detail .where{color:var(--mute);font-size:13px;margin-bottom:8px}
+#detail p{margin:6px 0}
+.tag{display:inline-block;font:700 11px system-ui;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:3px 7px;margin-right:6px}
+#list{overflow:auto;flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.row{display:flex;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
+.row:hover,.row.sel{background:var(--bg)}
+.row small{display:block;color:var(--mute)}
+.pin{width:26px;height:26px;border-radius:50%;color:#fff;font:700 12px system-ui;display:flex;align-items:center;justify-content:center;flex:none;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.c1{background:var(--sea)}.c2{background:#43657f}.c3{background:var(--leaf)}.c4{background:var(--sand)}
+.dot{width:9px;height:9px;border-radius:50%;margin-left:auto;flex:none}
+.Low{background:var(--leaf)}.Medium{background:var(--sand)}.High{background:var(--coral)}
+.legend{font-size:12.5px;color:var(--mute);margin:8px 2px 0;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.note{font-size:13px;color:var(--mute);margin:0 0 12px;max-width:900px}
+@media(max-width:860px){.road{grid-template-columns:1fr}.mapwrap{grid-template-columns:1fr;height:auto}#map{height:56vh}#list{max-height:60vh}.src{columns:1}.hero h1{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand">Philippines Capture Plan<small>Prepared for Landfall's Pacific pursuit. Independent analysis, not affiliated with Landfall. 3 Dec 2026.</small></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-v="plan" aria-selected="true">The plan</button>
+    <button role="tab" data-v="map" aria-selected="false">Map: 30 candidate sites</button>
+  </div>
+</div></header>
+
+<main>
+<div class="view" id="v-plan">
+  <div class="hero">
+    <div class="kicker">The short version</div>
+    <h1>Sell one product, let Washington pay, and earn the right to land.</h1>
+    <p>Landfall should make the Philippines its Pacific proof point. The product is a <b>drone-boat node</b>: a container-packed dock, power unit and communications kit that Philippine forces own and can move. The first award should be a US-funded grant of roughly $5 to $15 million, small enough to need no congressional notification, signed in 2027.</p>
+    <p>The plan's center of gravity is not the sale. It is local consent: Philippine-owned, removable, reef-safe, shared with the community, and never described as making territory.</p>
+    <div class="stats">
+      <div class="stat"><b>~36,000 km</b><span>of coastline</span></div>
+      <div class="stat"><b>7,600+</b><span>islands</span></div>
+      <div class="stat"><b>No. 2</b><span>nickel producer worldwide</span></div>
+      <div class="stat"><b>$400M</b><span>US financing that names critical infrastructure and drones</span></div>
+      <div class="stat"><b>82% vs 11%</b><span>Filipinos who trust the US vs China (Pulse Asia, Dec 2025)</span></div>
+    </div>
+    <div class="warn"><b>What can sink it first:</b> the dock may not be ready to show. The job post for the engineer who owns it is still open.</div>
+  </div>
+
+  <nav class="jump"><a href="#story">Story</a><a href="#problem">Problem</a><a href="#strategy">Strategy</a><a href="#roadmap">Roadmap</a><a href="#risks">Risks</a><a href="#fit">Fit to the role</a><a href="#open">Open questions</a><a href="#sources">Sources</a></nav>
+
+  <section id="story"><h2>The story</h2><p class="lead">Why this company and this country fit.</p>
+    <div class="grid">
+      <div class="card"><h3>Landfall's thesis</h3><p>Land is found, territory is built. The company's stated mission is to "help America make territory anywhere", starting with deployable ports for autonomous vessels.</p><p>Job posts describe a dock that folds into a shipping container, a hybrid power unit called SURGE Hub, and communications. It previously operated as First Order Effects. Founder John Aguillard came from SpaceX, Saronic and a16z.</p></div>
+      <div class="card"><h3>The country that fits it</h3><ul>
+        <li><b>Coast:</b> Batanes alone has 18,937 people leaning on one port at Basco.</li>
+        <li><b>Minerals:</b> almost 90% of nickel exports go to China for lack of processing. A US agreement signed 4 Feb 2026 aims to build it at home.</li>
+        <li><b>Drone boats today:</b> one T38 and four T12s in the Navy, four Tritons since June, two more T38s with the Marines, attack drones planned by 2027.</li>
+        <li><b>Nowhere to run them from:</b> a $975,000 shed at Oyster Bay and a small-boat facility at Quezon.</li></ul></div>
+      <div class="card"><h3>Three layers, in this order</h3><ul>
+        <li><b>1. Defense.</b> Nodes for the drone-boat fleet.</li>
+        <li><b>2. Disaster response and island access.</b> The same kit after a typhoon.</li>
+        <li><b>3. Mineral logistics.</b> Last, and only by Philippine invitation.</li></ul>
+        <p style="margin-top:10px">The need is already admitted: US Navy Seabees built a floating pier for drone boats in Cameroon in April 2026.</p></div>
+    </div>
+  </section>
+
+  <section id="problem"><h2>The problem</h2><p class="lead">Three things stand between that fit and a contract. The second is the one most plans miss.</p>
+    <details open><summary><span class="num">1</span>There is a user but no buyer</summary><div class="body"><p>The users are Philippine: the Navy's drone-boat unit, the Marines, and the commands in Palawan and Batanes. Manila cannot pay. Its 2027 modernization line is P50 billion against a stated need of P126.97 billion.</p><p>The payer for a first buy is the United States, through JUSMAG-Philippines (the embassy's defense cooperation office), Indo-Pacific Command, State and DSCA. No public US requirement for movable drone-boat support turned up. Until someone writes one, there is nothing to fund.</p></div></details>
+    <details open><summary><span class="num">2</span>Consent is local, organized, and easy to lose</summary><div class="body"><p>National trust in the US does not protect a project on someone's shoreline.</p><ul>
+      <li><b>Pax Silica.</b> A US-led tech hub of more than 4,000 acres north of Manila met resistance from farmers, students and Indigenous Aeta groups. Estimated needs: up to 90 million litres of water a day and 3 gigawatts. More than 50 groups formed a network against it. The fight was over unknown numbers, land, and who is in charge.</li>
+      <li><b>Palawan.</b> Banned new mining permits for 50 years in March 2025. Projects need a clearance under Palawan's own environmental law. Fishers attacked Oyster Bay as a "mini-naval base" in 2013.</li>
+      <li><b>Batanes.</b> The whole province is a protected landscape and seascape. In 2024 Basco's mayor said hosting US forces "will make us a target".</li>
+      <li><b>The reef precedent.</b> A US Navy ship destroyed 2,345 square metres of Tubbataha Reef in 2013. Compensation of P87 million took two years.</li>
+      <li><b>The language problem.</b> China's island-building is the national grievance, and the US annexed the Philippines in 1898. "Manufactured Destiny" hands critics the headline.</li></ul></div></details>
+    <details open><summary><span class="num">3</span>Landfall may not be ready</summary><div class="body"><p>The dock's lead engineering post is still open. No US government contract is visible, so a case officer has no price and no precedent. The Pacific role's posted dates (Q3 2026 start, results by year-end) have already passed.</p></div></details>
+  </section>
+
+  <section id="strategy"><h2>The strategy</h2><p class="lead">Be the opposite of both things Filipinos fear: not an American base, and not Chinese-style reclamation. Five moves.</p>
+    <details open><summary><span class="num">1</span>Sell a node, not "infrastructure"</summary><div class="body"><p>One node is a dock, a SURGE Hub, a communications kit, spares, training, and a field representative for a year. It launches, recovers, recharges and services T12s, T38s and Tritons from any sheltered shore.</p><p>Sites in order: Oyster Bay, Quezon, then Mahatao once the dock is proven in rough water. Subic is for training. <a href="#map" data-go="map">See all 30 candidates on the map.</a></p></div></details>
+    <details><summary><span class="num">2</span>Let Washington pay, by the fastest route</summary><div class="body"><ul>
+      <li><b>Route A, a US grant case.</b> The US writes the requirement, buys from Landfall and transfers the equipment. Standard: 85% of such cases developed within 60 days. Use it for a two-node pilot.</li>
+      <li><b>Route B, a financed Foreign Military Sales case.</b> Manila sends a Letter of Request through JUSMAG. Standard: 100 days for a defined order, 150 for a complex one. Offer open 85 days, 3.2% surcharge. Use it for the scale-up.</li>
+      <li><b>Route C, a financed direct contract.</b> Opened in 2026 to major non-NATO allies, including the Philippines. Untested. Keep as an option.</li>
+      <li><b>Congressional notification.</b> Threshold is $50 million for articles and services, with a 30-day review. The pilot sits far below it. Plan notification for the multi-site case.</li>
+      <li><b>Size.</b> Four Tritons were valued at about $13 million, so a $5 to $15 million pilot would look normal. Inferred, not quoted.</li>
+      <li><b>Export controls.</b> Classify each product first and clear any technical brief before a Philippine official sees it.</li></ul></div></details>
+    <details open><summary><span class="num">3</span>Earn consent before the hardware lands</summary><div class="body"><p>The toolkit. Each item borrows a Philippine law, practice or precedent.</p>
+      <div class="tool">
+        <div class="t1"><h4>Environment</h4><ul><li>File voluntarily at every site: national certificate, Palawan's own clearance, Batanes protected-area board.</li><li>Design rule in writing: no dredging, no reclamation, nothing fixed to coral or mangrove, fully removable.</li><li>Reef bond posted in the Philippines that pays in weeks, not years.</li></ul></div>
+        <div class="t2"><h4>Ownership</h4><ul><li>Title to the Armed Forces at delivery. Filipino crews. No US personnel stationed with it.</li><li>Build and maintain with a Philippine partner under the 2024 self-reliance law.</li><li>Share the flag: invite Japan and Australia as co-funders or co-users.</li></ul></div>
+        <div class="t3"><h4>Shared benefit</h4><ul><li>Dual-use agreement with each province: pier and power go to typhoon response.</li><li>Fishers' access guaranteed in writing. Test spare power for ice and cold storage.</li><li>Community fund modelled on mining law's social programs, as a fixed share of contract value.</li></ul></div>
+        <div class="t4"><h4>Process</h4><ul><li>Consult village, town and provincial councils first, and seek Indigenous consent where ancestral land or water is involved.</li><li>Seat fishers, church and local groups on a monitoring team.</li><li>Publish a one-page footprint before any announcement.</li><li>Retire the frontier language in-country.</li></ul></div>
+      </div></div></details>
+    <details><summary><span class="num">4</span>Prove it under a US flag first</summary><div class="body"><p>One US unit buying one node, for Hawaii or an exercise, gives Landfall a government price, a part number and a reference. Then lend a node to a 2027 exercise in the Philippines. The after-action report becomes the requirement.</p></div></details>
+    <details><summary><span class="num">5</span>Put the resource play last</summary><div class="body"><p>The mineral opportunity is real, and it is exactly what the opposition is organized against. Stay out of Palawan mining entirely. Any mineral logistics work should come by Philippine invitation, with a majority-Philippine partner, at a processing site and not a mine.</p></div></details>
+  </section>
+
+  <section id="roadmap"><h2>Roadmap</h2><p class="lead">A first award in 2027 has to pass four gates. Each gate is a decision Landfall makes. Dates are targets.</p>
+    <div class="road">
+      <div class="ph"><b>1. Qualify</b><i>Dec 2026 to Jan 2027</i><ul><li>Classify exports</li><li>Check dock status</li><li>Pick the route</li></ul><div class="gate"><span></span>Gate 1: pursue</div></div>
+      <div class="ph"><b>2. Shape</b><i>Feb to Mar 2027</i><ul><li>JUSMAG, then Hawaii</li><li>Province councils</li><li>Draft requirement</li></ul><div class="gate"><span></span>Gate 2: requirement written</div></div>
+      <div class="ph"><b>3. Prove</b><i>Apr to Jun 2027</i><ul><li>Exercise loan</li><li>Subic demo</li><li>Footprint sheet out</li></ul><div class="gate"><span></span>Gate 3: funding route set</div></div>
+      <div class="ph"><b>4. Case</b><i>Jul to Sep 2027</i><ul><li>Grant case filed</li><li>Clearances filed</li><li>Local partner signed</li></ul><div class="gate key"><span></span>Gate 4: bid decision</div></div>
+      <div class="ph"><b>5. Close</b><i>Oct 2027 to Mar 2028</i><ul><li>Award</li><li>Deliver to Oyster Bay</li><li>Turnover to the AFP</li></ul></div>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <div class="card"><h3>Who to see, in order</h3><ul><li><b>US side first:</b> Commercial Service in Manila, JUSMAG-Philippines, Task Force Philippines, Indo-Pacific Command, the Maritime Security Consortium, State and DSCA.</li><li><b>Philippine military, with JUSMAG told first:</b> the drone-boat unit at Subic, Marine coastal defense staff, Navy headquarters, the defense department.</li><li><b>Local consent in parallel:</b> provincial governments, Palawan's council, the Batanes board, fishers' associations.</li></ul></div>
+      <div class="card"><h3>Dates that shape the year</h3><ul><li>Balikatan 2026 ran 20 April to 8 May. Expect similar in 2027.</li><li>The Mutual Defense Board meets in August and sets the next year's activities.</li><li>National elections fall in May 2028. Sign before the campaign.</li></ul></div>
+    </div>
+  </section>
+
+  <section id="risks"><h2>Risks</h2><p class="lead">Most to least damaging. The top two are within Landfall's control.</p>
+    <div class="card"><ol class="risks">
+      <li><b>The dock is not ready to demo.</b> Lead with the SURGE Hub alone if needed. A failed demo costs more than a late one.</li>
+      <li><b>A backlash forms before the consent work is done.</b> No announcement until local councils are briefed.</li>
+      <li><b>No US contract stands behind the product.</b> Make a US purchase the gate before any Philippine case.</li>
+      <li><b>Nobody writes the requirement.</b> That is the whole job of the first quarter.</li>
+      <li><b>Financing arrives smaller or later.</b> Fiscal 2026 carried at least $100 million against a $500 million ceiling.</li>
+      <li><b>The incumbent bundles support.</b> MARTAC has the boats and a new Subic center. Offer to team first.</li>
+      <li><b>Manila's politics shift.</b> The modernization law lapses in 2027 and a new president arrives in mid-2028.</li></ol></div>
+  </section>
+
+  <section id="fit"><h2>Fit to the role</h2><p class="lead">Measured against the Business Development Manager: Pacific posting.</p>
+    <div class="grid">
+      <div class="card"><h3>Covered</h3><ul><li>The proof-point market and why</li><li>A country capture plan</li><li>The sales, notification and export-control path</li><li>The embassy and host-nation sequence</li></ul></div>
+      <div class="card"><h3>Re-dated and still owed</h3><ul><li>Bid decision moves from end-2026 to Q3 2027</li><li>A closed contract by end-2027 only on Route A</li><li>Landfall's own gate review</li><li>A second plan for Japan or Singapore</li></ul></div>
+      <div class="card"><h3>What a document cannot supply</h3><ul><li>Six years of Pacific defense sales</li><li>Owning a case from request through notification</li><li>Embassy and ministry relationships</li><li>Japanese, and clearance eligibility</li></ul></div>
+    </div>
+  </section>
+
+  <section id="open"><h2>Open questions</h2><div class="card"><ul>
+    <li>Is the dock built and tested, and to what sea state?</li>
+    <li>Does Landfall hold any US government contract today?</li>
+    <li>What does one node cost, and how many can be built in 2027?</li>
+    <li>How is each product classified for export?</li>
+    <li>Which US account paid for the Tritons and Devil Rays?</li>
+    <li>Does a movable node need a full environmental certificate at each site?</li>
+    <li>Is there still a way into Balikatan 2027?</li></ul>
+    <p style="margin-top:10px;color:var(--mute);font-size:14px">The coastline figure and the Philippine legal references come from general knowledge and need local counsel. Nothing here is legal advice.</p></div>
+  </section>
+
+  <section id="sources"><h2>Sources</h2><details><summary>Show the source list</summary><div class="body src" id="srcs"></div></details></section>
+</div>
+
+<div class="view" id="v-map" hidden>
+  <p class="note"><b>30 candidate sites, ranked.</b> A desk shortlist built from general knowledge of Philippine geography and bases, not a survey. Rank weighs mission value, how hard local consent will be, and whether a military or port site already exists. Coordinates are approximate. Verify every entry before use.</p>
+  <div class="mapwrap">
+    <div id="map"></div>
+    <div class="panel">
+      <div class="filters" id="filters"></div>
+      <div id="detail"></div>
+      <div id="list"></div>
+      <div class="legend"><span><i class="c1"></i>Start here</span><span><i class="c2"></i>Expand</span><span><i class="c3"></i>Disaster and access</span><span><i class="c4"></i>Resources, last</span><span>Consent: <i class="Low"></i>low <i class="Medium"></i>medium <i class="High"></i>high difficulty</span></div>
+    </div>
+  </div>
+</div>
+</main>
+<footer>Independent desk research as of 3 December 2026. Not affiliated with, endorsed by, or prepared at the request of Landfall. Figures come from public sources listed above; some were read only as search previews.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const TIERS={1:"Start here",2:"Expand",3:"Disaster and access",4:"Resources, last"};
+// [name, place, lat, lon, tier, consent, why, consent note]
+const S=[
+["Naval Detachment Oyster Bay","Ulugan Bay, Puerto Princesa, Palawan",10.06,118.79,1,"Medium","Main launch point for South China Sea operations. A US-funded boat shed sized for T38s is going in, and a T12 has operated here.","Mangrove bay. Fishers opposed a naval build-up here in 2013. Needs Palawan's own clearance."],
+["Naval Operating Base Subic","Subic Bay, Zambales",14.81,120.29,1,"Low","Home of the Navy's drone-boat unit and MARTAC's new training center. Best place for training, acceptance and a first demo.","Existing naval base inside a freeport."],
+["Quezon small-boat facility","Quezon, Palawan",9.24,118.0,1,"Medium","US-funded boat facility about 160 miles from Second Thomas Shoal. Natural second node in Palawan.","Fishing town. Palawan clearance and council consultation."],
+["Mahatao Forward Operating Base","Batan Island, Batanes",20.42,121.95,1,"High","Luzon Strait, about 120 miles south of Taiwan. Opened August 2025 with thin waterfront. Highest visibility.","Whole province is a protected landscape and seascape. Locals worry about becoming a target. Roughest seas: go only with a proven dock."],
+["Naval Base Camilo Osias","Santa Ana, Cagayan",18.5,122.14,1,"Medium","Defense cooperation site at the northeast tip of Luzon, on the Babuyan Channel.","US-access sites in Cagayan have drawn local political opposition."],
+["Naval Station Narciso del Rosario","Balabac Island, Palawan",8.0,117.06,1,"High","Defense cooperation site on the Balabac Strait, the southern door between the South China Sea and the Sulu Sea.","Remote, biodiverse island with Indigenous communities. Palawan clearance."],
+["Pag-asa (Thitu) Island","Kalayaan, Palawan",11.05,114.28,2,"Medium","Largest Philippine-held feature in the Spratlys, with a civilian community, an airstrip and a sheltered port.","Local support is likely. The difficulty is geopolitical: anything here is watched by China."],
+["Naval Station Apolinario Jalandoon","Puerto Princesa, Palawan",9.74,118.73,2,"Low","Palawan's naval headquarters on the Sulu Sea side. Maintenance and reload point for the west-coast nodes.","Existing base in the provincial capital."],
+["Naval Station Ernesto Ogbinar","Poro Point, San Fernando, La Union",16.62,120.28,2,"Low","Northern Luzon naval headquarters. Covers the northwest approach between Scarborough and the Luzon Strait.","Existing base beside a commercial port."],
+["Masinloc","Zambales",15.54,119.95,2,"Medium","Closest fishing port to Scarborough Shoal. Its fishers are the people that dispute hurts most.","Strong fisher constituency. Works only if designed with them."],
+["Lubang Island","Occidental Mindoro",13.86,120.12,2,"Medium","Guards the approach to Manila Bay and the Verde Island Passage.","Small island community. Council consultation."],
+["Basco Port","Batan Island, Batanes",20.45,121.97,3,"High","The lifeline port for 18,937 people. A node here is a civilian pier and power first, defense second.","Protected province. The benefit to residents has to be visible."],
+["Mavulis Island","Batanes",21.12,121.95,2,"High","Northernmost Philippine island, with a small naval detachment and a fishers' shelter.","Protected area and extreme seas."],
+["Itbayat Island","Batanes",20.77,121.84,3,"High","Northernmost inhabited town. No natural harbor, so every landing is hard. A US-funded humanitarian warehouse was planned here in 2024.","Protected province. Very small community."],
+["Fuga Island","Aparri, Cagayan",18.87,121.37,2,"Medium","Babuyan Channel island that Chinese investors reportedly sought in 2019. The Navy has planned a presence since.","Mostly private land with a small resident community."],
+["Calayan Island","Babuyan Islands, Cagayan",19.26,121.48,2,"Medium","Largest of the Babuyan Islands, midway between Luzon and Batanes. A stepping stone across the strait.","Remote community and rare endemic wildlife."],
+["Bolinao","Pangasinan",16.39,119.89,2,"Medium","Cape at the northwest corner of Lingayen Gulf. Fills the gap between Subic and Poro Point.","Fishing and aquaculture town with a marine science station."],
+["Coron and Busuanga","Calamian Islands, Palawan",12.0,120.2,2,"High","Watches the Mindoro Strait, a main route between the South China Sea and the Sulu Sea.","Recognized Indigenous ancestral waters and a tourism economy. Consent first."],
+["Naval Station Romulo Espaldon","Zamboanga City",6.9,122.07,2,"Low","Western Mindanao naval headquarters on the Basilan Strait.","Existing base."],
+["Bongao","Tawi-Tawi",5.03,119.77,2,"Medium","On the Sibutu Passage, the deep-water lane between the Sulu and Celebes seas. A naval station sits nearby.","Bangsamoro regional government and local communities must agree."],
+["Mapun","Tawi-Tawi",6.98,118.51,3,"Medium","Remote island town in the middle of the Sulu Sea, closer to Sabah than to Mindanao.","Small island community. Access is the benefit."],
+["Cagayancillo","Palawan",9.58,121.2,3,"High","Island town in the central Sulu Sea and the nearest community to Tubbataha Reef.","Tubbataha sensitivity is as high as it gets. Reef-safe design is the entry ticket."],
+["Guiuan","Eastern Samar",11.03,125.72,3,"Low","Where Typhoon Haiyan first came ashore in 2013. A natural base for typhoon response on the Pacific side.","The benefit is obvious to residents."],
+["Virac","Catanduanes",13.58,124.23,3,"Low","Island province in the path of most Pacific typhoons.","Disaster-response framing fits local priorities."],
+["Casiguran","Aurora",16.28,122.12,3,"Medium","Sheltered sound on the Pacific coast, facing the Philippine Rise.","The local freeport has a history of land disputes with farmers and Indigenous groups."],
+["Naval Station Julhasan Arasain","Legazpi City, Albay",13.15,123.75,3,"Low","Southern Luzon naval headquarters and a typhoon-response hub for Bicol.","Existing base."],
+["Naval Base Rafael Ramos","Mactan, Cebu",10.31,123.97,3,"Low","Central naval base beside a defense cooperation air base. Logistics hub within a day of most islands.","Existing base. Cebu is also where the Navy prototypes its own autonomous craft."],
+["Naval Station Felix Apolinario","Davao City",7.15,125.66,3,"Low","Eastern Mindanao naval headquarters on the Davao Gulf.","Existing base."],
+["Claver (Taganito)","Surigao del Norte",9.57,125.73,4,"High","Heart of the Caraga nickel belt, with one of the country's two nickel processing plants.","Mining is contested and Indigenous communities hold rights here. By invitation only."],
+["Isabel","Leyte",10.93,124.43,4,"Medium","Home of the country's only copper smelter, in an industrial estate with its own port.","Existing industrial zone. A processing site, not a mine."]
+].map((a,i)=>({rank:i+1,name:a[0],place:a[1],lat:a[2],lon:a[3],tier:a[4],consent:a[5],why:a[6],note:a[7]}));
+
+const SRC=[
+["Landfall: Manufactured Destiny","https://landfall.com/blog/manufactured-destiny"],["Landfall careers","https://landfall.com/careers"],["First Order Effects","https://firstordereffects.com/about"],
+["USNI: drone boats to the Philippine Marines","https://news.usni.org/2026/11/12/u-s-transfers-unmanned-surface-vessels-to-philippine-marine-corps"],
+["USNI: asymmetric aid program","https://news.usni.org/2026/06/23/u-s-asymmetric-aid-program-transfers-unmanned-vessels-to-the-philippines-plans-attack-drone-transfer-by-2027"],
+["USNI: Oyster Bay project","https://news.usni.org/2025/06/09/u-s-project-at-philippine-navy-base-to-support-unmanned-surface-vessels"],
+["USNI: Quezon boat base","https://news.usni.org/2025/07/14/u-s-to-construct-philippine-fast-boat-base-near-south-china-sea-flashpoints"],
+["PortCalls: Oyster Bay contract","https://portcalls.com/pentagon-awards-975k-contract-to-upgrade-ph-naval-base-in-palawan/"],
+["White House fact sheet, 18 Nov 2026","https://www.whitehouse.gov/fact-sheets/2026/11/fact-sheet-president-donald-j-trump-secures-historic-economic-deals-for-american-workers-and-strengthens-americas-leadership-in-asia/"],
+["Sen. Hagerty: Philippines Enhanced Resilience Act","https://www.hagerty.senate.gov/press-releases/2025/12/17/hagerty-kaine-partner-to-strengthen-and-modernize-u-s-philippines-military-alliance/"],
+["Philstar: US aid and the modernization budget","https://www.philstar.com/headlines/2026/10/29/2566512/us-boost-security-aid-afp-modernization-"],
+["US Navy: Seabees floating pier","https://www.navy.mil/Press-Office/News-Stories/display-news/article/4472070/from-pier-to-platform-seabees-enable-autonomous-operations-during-obangame-expr/"],
+["DSCA Policy 21-66","https://samm.dsca.mil/node/15829"],
+["Stimson: notification thresholds","https://www.stimson.org/2026/below-threshold-and-under-the-radar-how-the-annual-defense-bill-could-shield-more-arms-sales-from-congressional-oversight/"],
+["Inside Government Contracts: financed direct contracts","https://www.insidegovernmentcontracts.com/2026/08/dsca-expands-fmf-eligibility-for-direct-commercial-contracts/"],
+["Rappler: critical minerals agreement","https://www.rappler.com/philippines/united-states-sign-critical-minerals-framewor/"],
+["Atlantic Council: ports, power and presence in Batanes","https://www.atlanticcouncil.org/?p=950904"],
+["CBS News: Pax Silica protests","https://www.cbsnews.com/news/protests-philippines-trump-visit-ai-hub/"],
+["The Diplomat: Pax Silica protests","https://thediplomat.com/2026/11/thousands-protest-pax-silica-in-the-philippines-ahead-of-president-trumps-arrival"],
+["PNA: Pulse Asia trust survey","https://www.globalsecurity.org/military/library/news/2026/01/mil-260105-pna04.htm"],
+["Inquirer: Palawan mining moratorium","https://newsinfo.inquirer.net/2041339/palawan-imposes-50-year-mining-moratorium"],
+["RFA: Batanes residents","https://www.rfa.org/english/news/southchinasea/south-china-sea-05012024145826.html"],
+["DFA: Tubbataha compensation","https://dfa.gov.ph/index.php/newsroom/dfa-releases/5418-statement-on-us-government-compensation-for-tubbataha-reef"]
+];
+document.getElementById("srcs").innerHTML=SRC.map(s=>`<p><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></p>`).join("");
+
+// tabs
+let map,markers={},sel=null,filter=0;
+function show(v){
+  document.querySelectorAll(".view").forEach(e=>e.hidden=e.id!=="v-"+v);
+  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
+  if(v==="map"){initMap();setTimeout(()=>map&&map.invalidateSize(),60)}
+  if(location.hash.slice(1)!==v&&(v==="map"||location.hash==="#map"))history.replaceState(null,"",v==="map"?"#map":"#");
+  window.scrollTo(0,0);
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>show(b.dataset.v));
+document.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.go)});
+
+function icon(s){return L.divIcon({className:"",html:`<div class="pin c${s.tier}">${s.rank}</div>`,iconSize:[26,26],iconAnchor:[13,13]})}
+function initMap(){
+  if(map||typeof L==="undefined")return;
+  map=L.map("map",{scrollWheelZoom:true});map.fitBounds(L.latLngBounds(S.map(s=>[s.lat,s.lon])).pad(0.06));
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:14,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+  S.forEach(s=>{markers[s.rank]=L.marker([s.lat,s.lon],{icon:icon(s),title:s.name}).addTo(map).on("click",()=>pick(s.rank,false))});
+}
+function visible(s){return filter===0||s.tier===filter}
+function draw(){
+  document.getElementById("filters").innerHTML=["All 30",...Object.values(TIERS)].map((t,i)=>`<button class="${i===filter?"on":""}" data-f="${i}">${t}</button>`).join("");
+  document.querySelectorAll("#filters button").forEach(b=>b.onclick=()=>{filter=+b.dataset.f;draw()});
+  document.getElementById("list").innerHTML=S.filter(visible).map(s=>`<div class="row ${sel===s.rank?"sel":""}" data-r="${s.rank}"><div class="pin c${s.tier}">${s.rank}</div><div><b>${s.name}</b><small>${s.place}</small></div><span class="dot ${s.consent}" title="Consent difficulty: ${s.consent}"></span></div>`).join("");
+  document.querySelectorAll(".row").forEach(r=>r.onclick=()=>pick(+r.dataset.r,true));
+  if(map)S.forEach(s=>{const m=markers[s.rank];visible(s)?m.addTo(map):m.remove()});
+  const s=S.find(x=>x.rank===sel);
+  document.getElementById("detail").innerHTML=s?`<h3>${s.rank}. ${s.name}</h3><div class="where">${s.place}</div><span class="tag c${s.tier}" style="color:#fff">${TIERS[s.tier]}</span><span class="tag" style="background:var(--bg)">Consent: ${s.consent}</span><p><b>Why here.</b> ${s.why}</p><p><b>Consent.</b> ${s.note}</p>`:`<b>Pick a site</b> on the map or in the list to see why it ranks where it does and what consent will take.`;
+}
+function pick(r,fly){sel=r;draw();const s=S.find(x=>x.rank===r);if(map&&fly)map.flyTo([s.lat,s.lon],Math.max(map.getZoom(),8),{duration:.6});const el=document.querySelector(".row.sel");if(el&&!fly)el.scrollIntoView({block:"nearest"})}
+draw();
+if(location.hash==="#map")show("map");
+</script>
+</body>
+</html>
