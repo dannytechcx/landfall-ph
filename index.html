@@ -5,229 +5,217 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Philippines Capture Plan for Landfall | Independent analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-:root{--ink:#10202f;--mute:#5b6b7a;--line:#dfe3e6;--bg:#f7f5f0;--card:#fff;--sea:#0b6e8a;--sea2:#e3f1f4;--coral:#c2553b;--coral2:#fbe9e4;--sand:#b98a2f;--sand2:#f8efd9;--leaf:#3d7a4f;--leaf2:#e4f1e7}
+:root{--paper:#fbfaf4;--shoal:#cfe5e2;--deep:#eaf3f1;--land:#efdfa4;--ink:#15344b;--soft:#4c6577;--rule:#9db4bd;--mag:#a11d5c;--mag2:#f6e3ec;--green:#55784a;--amber:#b0791c;
+--sans:"Archivo Narrow","Arial Narrow",Arial,sans-serif;--serif:"Source Serif 4",Georgia,serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-h1,h2,h3{font-family:Georgia,"Iowan Old Style",serif;line-height:1.2;margin:0}
-a{color:var(--sea)}
-header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:1000}
-.bar{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.brand{font-family:Georgia,serif;font-size:18px;flex:1;min-width:220px}
-.brand small{display:block;font:12px system-ui,sans-serif;color:#a9bccb;margin-top:2px}
-.tabs{display:flex;gap:6px}
-.tabs button{font:600 14px system-ui,sans-serif;padding:8px 16px;border-radius:999px;border:1px solid #3a4c5e;background:transparent;color:#d5e0e8;cursor:pointer}
-.tabs button[aria-selected=true]{background:#fff;color:var(--ink);border-color:#fff}
-main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--deep);color:var(--ink);font:400 18px/1.55 var(--serif)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+h1,h2,h3{margin:0;font-weight:600}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+/* top bar */
+.top{position:sticky;top:0;z-index:1200;background:var(--paper);border-bottom:1.5px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:54px}
+.mark{font:700 17px var(--sans);letter-spacing:.01em;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mark span{font-weight:500;color:var(--soft)}
+.seg{display:flex;border:1.5px solid var(--ink)}
+.seg button{font:600 15px var(--sans);padding:7px 14px;border:0;background:var(--paper)}
+.seg button+button{border-left:1.5px solid var(--ink)}
+.seg button[aria-selected=true]{background:var(--ink);color:var(--paper)}
 .view[hidden]{display:none}
-.hero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
-.hero h1{font-size:30px;margin-bottom:12px}
-.hero p{max-width:820px;margin:0 0 10px}
-.kicker{font:700 12px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sea);margin-bottom:8px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:18px}
-.stat{background:var(--bg);border-radius:10px;padding:14px}
-.stat b{display:block;font:700 22px Georgia,serif}
-.stat span{font-size:13px;color:var(--mute)}
-.warn{background:var(--coral2);border-left:4px solid var(--coral);border-radius:8px;padding:12px 14px;margin-top:16px;font-size:15px}
-.jump{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 6px}
-.jump a{font:600 13px system-ui,sans-serif;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
-section{margin-top:34px;scroll-margin-top:80px}
-section>h2{font-size:24px;margin-bottom:6px}
-.lead{color:var(--mute);margin:0 0 14px;max-width:820px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
-.card h3{font-size:17px;margin-bottom:8px}
-.card ul{margin:0;padding-left:18px}.card li{margin:6px 0}.card p{margin:0 0 8px}
-.num{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font:700 13px system-ui;align-items:center;justify-content:center;margin-right:8px}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0}
-summary{cursor:pointer;padding:14px 18px;font-weight:650;list-style:none;display:flex;align-items:center}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";margin-left:auto;font-size:20px;color:var(--mute)}
-details[open] summary:after{content:"\2212"}
-.body{padding:0 18px 16px}.body ul{margin:0;padding-left:18px}.body li{margin:7px 0}.body p{margin:0 0 10px}
-.tool{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:6px}
-.tool div{border-radius:10px;padding:14px;font-size:15px}
-.tool h4{margin:0 0 6px;font:700 13px system-ui;letter-spacing:.06em;text-transform:uppercase}
-.tool ul{margin:0;padding-left:17px}.tool li{margin:6px 0}
-.t1{background:var(--leaf2)}.t1 h4{color:var(--leaf)}.t2{background:var(--sea2)}.t2 h4{color:var(--sea)}
-.t3{background:var(--sand2)}.t3 h4{color:#8a6416}.t4{background:var(--coral2)}.t4 h4{color:var(--coral)}
-.road{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.ph{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;position:relative}
-.ph b{display:block}.ph i{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-bottom:8px}
-.ph ul{margin:0;padding-left:16px;font-size:14px}
-.gate{margin-top:10px;font-size:13px;border-top:1px dashed var(--line);padding-top:8px}
-.gate span{display:inline-block;width:10px;height:10px;transform:rotate(45deg);border:2px solid var(--mute);margin-right:8px}
-.gate.key{color:var(--sea);font-weight:650}.gate.key span{border-color:var(--sea);background:var(--sea2)}
-ol.risks{margin:0;padding-left:20px}ol.risks li{margin:9px 0}
-.src{font-size:14px;columns:2;column-gap:28px}.src p{margin:0 0 6px;break-inside:avoid}
-footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--mute);font-size:13px}
-/* map */
-.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:14px;height:calc(100vh - 215px);min-height:560px}
-#map{border-radius:12px;border:1px solid var(--line);background:#cfe3ea;height:100%}
+/* hero chart */
+.hero{background:var(--shoal);border-bottom:1.5px solid var(--ink);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:center;min-height:calc(100vh - 56px)}
+.hero h1{font:italic 600 clamp(44px,7vw,92px)/.98 var(--serif);letter-spacing:-.015em;margin-bottom:22px}
+.hero p{max-width:30em;margin:0 0 14px;font-size:20px}
+.hero .award{font:600 16px var(--sans);border-left:4px solid var(--mag);padding:4px 0 4px 12px;margin:22px 0 26px;max-width:28em}
+.btn{font:700 16px var(--sans);padding:12px 18px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);margin:0 8px 8px 0}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--mag);border-color:var(--mag);color:#fff}
+.chart{position:relative;align-self:stretch;display:flex;align-items:center;justify-content:center;padding:18px 0}
+.chart svg{height:min(86vh,760px);width:auto;max-width:100%;overflow:visible}
+.grat{stroke:#9cc4c2;stroke-width:.6;fill:none}.gl{font:italic 9px var(--serif);fill:#5f8f93}
+.landp{fill:var(--land);stroke:#8a7a3c;stroke-width:.5}
+.site{cursor:pointer}.site circle{stroke:var(--paper);stroke-width:1.4}
+.site.t1 circle{fill:var(--mag)}.site.t2 circle{fill:var(--ink)}.site.t3 circle{fill:var(--green)}.site.t4 circle{fill:var(--amber)}
+.site:hover circle,.site:focus circle{r:8}
+.pulse{fill:none;stroke:var(--mag);stroke-width:1.5;animation:pulse 2.4s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{0%{transform:scale(.5);opacity:1}100%{transform:scale(2.6);opacity:0}}
+.tip{position:absolute;pointer-events:none;background:var(--paper);border:1.5px solid var(--ink);font:600 14px var(--sans);padding:5px 9px;white-space:nowrap;transform:translate(-50%,-140%);display:none;z-index:5}
+.key{position:absolute;left:0;top:22px;font:500 14px var(--sans);background:rgba(251,250,244,.86);border:1px solid var(--rule);padding:8px 10px;line-height:1.5}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+/* chapters */
+.plan{display:grid;grid-template-columns:150px minmax(0,1fr);gap:36px;padding-top:56px;padding-bottom:80px}
+.rail{position:sticky;top:86px;align-self:start;font:600 15px var(--sans)}
+.rail a{display:flex;gap:10px;align-items:center;padding:9px 0;color:var(--soft);text-decoration:none;position:relative}
+.rail a:before{content:"";width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);flex:none;z-index:1}
+.rail a:not(:last-child):after{content:"";position:absolute;left:5px;top:26px;height:calc(100% - 12px);border-left:1.5px dashed var(--rule)}
+.rail a.on{color:var(--ink)}.rail a.on:before{background:var(--mag);border-color:var(--mag)}
+.ch{scroll-margin-top:80px;margin-bottom:84px}
+.ch>h2{font:italic 600 clamp(30px,4vw,46px)/1.08 var(--serif);margin-bottom:10px;max-width:16em}
+.ch>.sub{color:var(--soft);margin:0 0 26px;max-width:36em}
+.inset{background:var(--paper);border:1.5px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;padding:24px;margin:6px 4px 30px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{font:600 15px var(--sans);padding:7px 13px;border:1.5px solid var(--ink);background:transparent}
+.chip[aria-pressed=true],.chip[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.big{font:700 clamp(46px,7vw,84px)/1 var(--sans);letter-spacing:-.01em;color:var(--mag)}
+.say{font-size:20px;max-width:30em;margin:10px 0 0}
+.small{font:500 15px/1.45 var(--sans);color:var(--soft)}
+.fleet{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:end;margin-bottom:8px}
+.fleet h3{font:700 44px/1 var(--sans)}.fleet .lbl{font:600 15px var(--sans);color:var(--soft);margin:4px 0 12px}
+.glyphs{display:flex;flex-wrap:wrap;gap:7px}
+.glyphs svg{width:38px;height:22px}.vs{font:italic 22px var(--serif);color:var(--soft);padding-bottom:16px}
+.bar{height:16px;background:var(--deep);border:1.5px solid var(--ink);position:relative;margin:8px 0 4px}
+.bar b{position:absolute;inset:0 auto 0 0;background:var(--mag)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+ul.tight{margin:10px 0 0;padding-left:20px}ul.tight li{margin:6px 0}
+/* stepper */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);border:1.5px solid var(--ink);margin-bottom:0}
+.steps button{border:0;background:var(--paper);padding:12px 10px;text-align:left;font:600 15px/1.25 var(--sans);min-height:74px}
+.steps button+button{border-left:1.5px solid var(--ink)}
+.steps button b{display:block;font-size:22px;color:var(--mag)}
+.steps button[aria-selected=true]{background:var(--ink);color:var(--paper)}.steps button[aria-selected=true] b{color:#f3b6d1}
+.stage{background:var(--paper);border:1.5px solid var(--ink);border-top:0;padding:26px 24px;min-height:300px}
+.stage h3{font:italic 600 26px/1.15 var(--serif);margin-bottom:10px}
+.kit{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.kit span{font:600 15px var(--sans);border:1.5px solid var(--ink);padding:8px 12px;background:var(--deep)}
+input[type=range]{width:100%;accent-color:var(--mag);margin:14px 0 2px}
+.scale{display:flex;justify-content:space-between;font:500 13px var(--sans);color:var(--soft);position:relative}.scale .mid{position:absolute;left:40.7%;transform:translateX(-50%)}.scale .mid:before{content:"";position:absolute;left:50%;top:-16px;height:12px;border-left:2px solid var(--mag)}
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1.5px solid var(--ink);margin-top:16px}
+.out div{padding:12px 14px}.out div+div{border-left:1.5px solid var(--ink)}
+.out small{display:block;font:500 13px var(--sans);color:var(--soft)}.out b{font:700 19px/1.2 var(--sans)}
+.out .hot{background:var(--mag2)}
+.tog{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 22px;margin-top:14px}
+.tog label{display:flex;gap:10px;align-items:flex-start;font:500 16px/1.3 var(--sans);cursor:pointer;padding:5px 0}
+.tog input{width:18px;height:18px;accent-color:var(--mag);margin-top:1px;flex:none}
+.tog h4{grid-column:1/-1;margin:12px 0 0;font:italic 600 17px var(--serif)}
+.meter{height:22px;border:1.5px solid var(--ink);background:var(--deep);position:relative;margin-top:10px}
+.meter b{position:absolute;inset:0 auto 0 0;background:var(--green);transition:width .25s}
+.verdict{font:700 20px var(--sans);margin-top:8px}
+/* timeline */
+.track{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin-bottom:0}
+.track button{border:1.5px solid var(--ink);border-right:0;background:var(--paper);padding:14px 12px 16px;text-align:left;font:600 15px/1.25 var(--sans);position:relative}
+.track button:last-child{border-right:1.5px solid var(--ink)}
+.track button b{display:block;font-size:20px}.track button small{color:var(--soft);font-size:14px}
+.track button[aria-selected=true]{background:var(--ink);color:var(--paper)}.track button[aria-selected=true] small{color:#c6d6dd}
+.track i{position:absolute;right:-9px;top:50%;width:15px;height:15px;background:var(--paper);border:1.5px solid var(--ink);transform:translateY(-50%) rotate(45deg);z-index:2}
+.track i.key4{background:var(--mag);border-color:var(--mag)}
+.risk{width:100%;display:flex;gap:14px;align-items:baseline;text-align:left;background:var(--paper);border:1.5px solid var(--ink);border-bottom:0;padding:13px 16px;font:600 18px/1.3 var(--sans)}
+.risk:last-of-type{border-bottom:1.5px solid var(--ink)}
+.risk b{color:var(--mag);font-size:20px;min-width:1.2em}.risk em{margin-left:auto;font:italic 15px var(--serif);color:var(--soft);white-space:nowrap}
+.fix{display:none;background:var(--mag2);border:1.5px solid var(--ink);border-bottom:0;padding:12px 16px 12px 50px;font-size:17px}
+.risk[aria-expanded=true]+.fix{display:block}
+details.fine{border-top:1.5px solid var(--ink);padding:14px 0}details.fine:last-of-type{border-bottom:1.5px solid var(--ink)}
+details.fine summary{font:700 19px var(--sans);cursor:pointer}
+details.fine .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:10px}
+details.fine h4{font:italic 600 17px var(--serif);margin:0 0 4px}
+.src{columns:2;column-gap:30px;font:500 15px var(--sans);margin-top:10px}.src p{margin:0 0 6px;break-inside:avoid}
+a{color:var(--mag)}
+footer{border-top:1.5px solid var(--ink);background:var(--paper);font:500 14px var(--sans);color:var(--soft);padding:18px 0}
+/* map view */
+.mapv{padding-top:20px;padding-bottom:30px}
+.note{font:500 15px var(--sans);color:var(--soft);margin:0 0 12px;max-width:60em}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:14px;height:calc(100vh - 170px);min-height:540px}
+#map{border:1.5px solid var(--ink);background:var(--shoal);height:100%}
 .panel{display:flex;flex-direction:column;min-height:0}
-.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.filters button{font:600 12.5px system-ui;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--ink)}
-.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-#detail{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;font-size:14.5px}
-#detail h3{font-size:17px;margin-bottom:2px}#detail .where{color:var(--mute);font-size:13px;margin-bottom:8px}
-#detail p{margin:6px 0}
-.tag{display:inline-block;font:700 11px system-ui;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:3px 7px;margin-right:6px}
-#list{overflow:auto;flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px}
-.row{display:flex;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
-.row:hover,.row.sel{background:var(--bg)}
-.row small{display:block;color:var(--mute)}
-.pin{width:26px;height:26px;border-radius:50%;color:#fff;font:700 12px system-ui;display:flex;align-items:center;justify-content:center;flex:none;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
-.c1{background:var(--sea)}.c2{background:#43657f}.c3{background:var(--leaf)}.c4{background:var(--sand)}
-.dot{width:9px;height:9px;border-radius:50%;margin-left:auto;flex:none}
-.Low{background:var(--leaf)}.Medium{background:var(--sand)}.High{background:var(--coral)}
-.legend{font-size:12.5px;color:var(--mute);margin:8px 2px 0;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
-.note{font-size:13px;color:var(--mute);margin:0 0 12px;max-width:900px}
-@media(max-width:860px){.road{grid-template-columns:1fr}.mapwrap{grid-template-columns:1fr;height:auto}#map{height:56vh}#list{max-height:60vh}.src{columns:1}.hero h1{font-size:24px}}
+#detail{background:var(--paper);border:1.5px solid var(--ink);padding:14px;margin-bottom:10px;font-size:16px}
+#detail h3{font:italic 600 21px var(--serif)}#detail .where{font:500 14px var(--sans);color:var(--soft);margin-bottom:6px}#detail p{margin:6px 0}
+.tag{display:inline-block;font:700 13px var(--sans);padding:2px 8px;margin-right:6px;border:1.5px solid var(--ink)}
+#list{overflow:auto;flex:1;background:var(--paper);border:1.5px solid var(--ink)}
+.row{display:flex;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--rule);cursor:pointer;font:600 15px/1.25 var(--sans)}
+.row:hover,.row.sel{background:var(--deep)}.row small{display:block;font-weight:500;color:var(--soft)}
+.pin{width:26px;height:26px;border-radius:50%;color:#fff;font:700 13px var(--sans);display:flex;align-items:center;justify-content:center;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px var(--ink)}
+.c1{background:var(--mag)}.c2{background:var(--ink)}.c3{background:var(--green)}.c4{background:var(--amber)}
+.dot{width:10px;height:10px;margin-left:auto;flex:none;border:1.5px solid var(--ink)}
+.Low{background:var(--paper)}.Medium{background:var(--rule)}.High{background:var(--ink)}
+@media(max-width:900px){
+ .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:36px}.chart svg{height:70vh}.chart{flex-direction:column;align-items:flex-start}.key{position:static;margin-bottom:8px}
+ .plan{grid-template-columns:1fr}.rail{display:none}
+ .steps,.track{grid-template-columns:1fr}.steps button+button{border-left:0;border-top:1.5px solid var(--ink)}.steps button{min-height:0}
+ .track button{border-right:1.5px solid var(--ink);border-bottom:0}.track button:last-child{border-bottom:1.5px solid var(--ink)}.track i{display:none}
+ .two,.tog,.out,details.fine .cols{grid-template-columns:1fr}.out div+div{border-left:0;border-top:1.5px solid var(--ink)}
+ .fleet{grid-template-columns:1fr}.vs{padding:0}.src{columns:1}
+ .mapwrap{grid-template-columns:1fr;height:auto}#map{height:58vh}#list{max-height:60vh}
+ .risk em{display:none}
+}
 </style>
 </head>
 <body>
-<header><div class="bar">
-  <div class="brand">Philippines Capture Plan<small>Prepared for Landfall's Pacific pursuit. Independent analysis, not affiliated with Landfall. 3 Dec 2026.</small></div>
-  <div class="tabs" role="tablist">
-    <button role="tab" data-v="plan" aria-selected="true">The plan</button>
-    <button role="tab" data-v="map" aria-selected="false">Map: 30 candidate sites</button>
-  </div>
-</div></header>
+<div class="top"><div class="wrap">
+  <div class="mark">Philippines capture plan <span>for Landfall's Pacific pursuit</span></div>
+  <div class="seg" role="tablist"><button role="tab" data-v="plan" aria-selected="true">Plan</button><button role="tab" data-v="map" aria-selected="false">Map of 30 sites</button></div>
+</div></div>
 
-<main>
 <div class="view" id="v-plan">
-  <div class="hero">
-    <div class="kicker">The short version</div>
-    <h1>Sell one product, let Washington pay, and earn the right to land.</h1>
-    <p>Landfall should make the Philippines its Pacific proof point. The product is a <b>drone-boat node</b>: a container-packed dock, power unit and communications kit that Philippine forces own and can move. The first award should be a US-funded grant of roughly $5 to $15 million, small enough to need no congressional notification, signed in 2027.</p>
-    <p>The plan's center of gravity is not the sale. It is local consent: Philippine-owned, removable, reef-safe, shared with the community, and never described as making territory.</p>
-    <div class="stats">
-      <div class="stat"><b>~36,000 km</b><span>of coastline</span></div>
-      <div class="stat"><b>7,600+</b><span>islands</span></div>
-      <div class="stat"><b>No. 2</b><span>nickel producer worldwide</span></div>
-      <div class="stat"><b>$400M</b><span>US financing that names critical infrastructure and drones</span></div>
-      <div class="stat"><b>82% vs 11%</b><span>Filipinos who trust the US vs China (Pulse Asia, Dec 2025)</span></div>
-    </div>
-    <div class="warn"><b>What can sink it first:</b> the dock may not be ready to show. The job post for the engineer who owns it is still open.</div>
+ <div class="hero"><div class="wrap">
+  <div>
+   <h1>Earn the right to land.</h1>
+   <p>Landfall builds ports that fit in shipping containers. The Philippines has 7,600 islands, a new fleet of drone boats, and almost nowhere to run them from.</p>
+   <p>The sale is the easy part. Being welcome on someone's shoreline is the plan.</p>
+   <div class="award">First award to aim for: a US-funded pilot of about $5 to $15 million, signed in 2027.</div>
+   <button class="btn" data-jump="fit">Walk through the plan</button><button class="btn alt" data-go="map">Open the map</button>
   </div>
+  <div class="chart" id="chart"><div class="tip" id="tip"></div>
+   <div class="key"><i style="background:var(--mag)"></i>Start here<br><i style="background:var(--ink)"></i>Expand<br><i style="background:var(--green)"></i>Disaster and island access<br><i style="background:var(--amber)"></i>Minerals, last</div>
+  </div>
+ </div></div>
 
-  <nav class="jump"><a href="#story">Story</a><a href="#problem">Problem</a><a href="#strategy">Strategy</a><a href="#roadmap">Roadmap</a><a href="#risks">Risks</a><a href="#fit">Fit to the role</a><a href="#open">Open questions</a><a href="#sources">Sources</a></nav>
+ <div class="wrap plan">
+  <nav class="rail" id="rail"><a href="#fit">The fit</a><a href="#problem">The problem</a><a href="#strategy">The strategy</a><a href="#roadmap">The plan</a><a href="#risks">What could sink it</a><a href="#fine">Fine print</a></nav>
+  <div>
+   <section class="ch" id="fit"><h2>The boats arrived before the piers.</h2><p class="sub">The United States has handed the Philippines eleven drone boats. It has paid for two small places to keep them.</p>
+    <div class="inset"><div class="fleet">
+      <div><h3>11</h3><div class="lbl">drone boats delivered</div><div class="glyphs" id="boats"></div></div>
+      <div class="vs">against</div>
+      <div><h3>2</h3><div class="lbl">US-funded boat sheds</div><div class="glyphs" id="sheds"></div></div>
+     </div><p class="small" style="margin:14px 0 0">Navy: one T38, four T12s, four Tritons. Marines: two T38s. Attack drones are planned for 2027. The sheds are a $975,000 facility at Oyster Bay and a small-boat facility at Quezon, both in Palawan.</p></div>
+    <div class="inset"><div class="chips" id="factchips"></div><div id="fact"></div></div>
+    <p class="small">Landfall in one line: a container-packed dock, a hybrid power unit called SURGE Hub, and communications. It previously operated as First Order Effects. Founder John Aguillard came from SpaceX, Saronic and a16z.</p>
+   </section>
 
-  <section id="story"><h2>The story</h2><p class="lead">Why this company and this country fit.</p>
-    <div class="grid">
-      <div class="card"><h3>Landfall's thesis</h3><p>Land is found, territory is built. The company's stated mission is to "help America make territory anywhere", starting with deployable ports for autonomous vessels.</p><p>Job posts describe a dock that folds into a shipping container, a hybrid power unit called SURGE Hub, and communications. It previously operated as First Order Effects. Founder John Aguillard came from SpaceX, Saronic and a16z.</p></div>
-      <div class="card"><h3>The country that fits it</h3><ul>
-        <li><b>Coast:</b> Batanes alone has 18,937 people leaning on one port at Basco.</li>
-        <li><b>Minerals:</b> almost 90% of nickel exports go to China for lack of processing. A US agreement signed 4 Feb 2026 aims to build it at home.</li>
-        <li><b>Drone boats today:</b> one T38 and four T12s in the Navy, four Tritons since June, two more T38s with the Marines, attack drones planned by 2027.</li>
-        <li><b>Nowhere to run them from:</b> a $975,000 shed at Oyster Bay and a small-boat facility at Quezon.</li></ul></div>
-      <div class="card"><h3>Three layers, in this order</h3><ul>
-        <li><b>1. Defense.</b> Nodes for the drone-boat fleet.</li>
-        <li><b>2. Disaster response and island access.</b> The same kit after a typhoon.</li>
-        <li><b>3. Mineral logistics.</b> Last, and only by Philippine invitation.</li></ul>
-        <p style="margin-top:10px">The need is already admitted: US Navy Seabees built a floating pier for drone boats in Cameroon in April 2026.</p></div>
-    </div>
-  </section>
+   <section class="ch" id="problem"><h2>Three things stand in the way.</h2><p class="sub">Pick one. The middle one is what most sales plans miss.</p>
+    <div class="chips" id="probchips"></div><div class="inset" id="prob"></div>
+   </section>
 
-  <section id="problem"><h2>The problem</h2><p class="lead">Three things stand between that fit and a contract. The second is the one most plans miss.</p>
-    <details open><summary><span class="num">1</span>There is a user but no buyer</summary><div class="body"><p>The users are Philippine: the Navy's drone-boat unit, the Marines, and the commands in Palawan and Batanes. Manila cannot pay. Its 2027 modernization line is P50 billion against a stated need of P126.97 billion.</p><p>The payer for a first buy is the United States, through JUSMAG-Philippines (the embassy's defense cooperation office), Indo-Pacific Command, State and DSCA. No public US requirement for movable drone-boat support turned up. Until someone writes one, there is nothing to fund.</p></div></details>
-    <details open><summary><span class="num">2</span>Consent is local, organized, and easy to lose</summary><div class="body"><p>National trust in the US does not protect a project on someone's shoreline.</p><ul>
-      <li><b>Pax Silica.</b> A US-led tech hub of more than 4,000 acres north of Manila met resistance from farmers, students and Indigenous Aeta groups. Estimated needs: up to 90 million litres of water a day and 3 gigawatts. More than 50 groups formed a network against it. The fight was over unknown numbers, land, and who is in charge.</li>
-      <li><b>Palawan.</b> Banned new mining permits for 50 years in March 2025. Projects need a clearance under Palawan's own environmental law. Fishers attacked Oyster Bay as a "mini-naval base" in 2013.</li>
-      <li><b>Batanes.</b> The whole province is a protected landscape and seascape. In 2024 Basco's mayor said hosting US forces "will make us a target".</li>
-      <li><b>The reef precedent.</b> A US Navy ship destroyed 2,345 square metres of Tubbataha Reef in 2013. Compensation of P87 million took two years.</li>
-      <li><b>The language problem.</b> China's island-building is the national grievance, and the US annexed the Philippines in 1898. "Manufactured Destiny" hands critics the headline.</li></ul></div></details>
-    <details open><summary><span class="num">3</span>Landfall may not be ready</summary><div class="body"><p>The dock's lead engineering post is still open. No US government contract is visible, so a case officer has no price and no precedent. The Pacific role's posted dates (Q3 2026 start, results by year-end) have already passed.</p></div></details>
-  </section>
+   <section class="ch" id="strategy"><h2>Not an American base. Not Chinese reclamation.</h2><p class="sub">Filipinos have reason to fear both. The strategy is to be neither, in five moves.</p>
+    <div class="steps" id="steps" role="tablist"></div><div class="stage" id="stage"></div>
+   </section>
 
-  <section id="strategy"><h2>The strategy</h2><p class="lead">Be the opposite of both things Filipinos fear: not an American base, and not Chinese-style reclamation. Five moves.</p>
-    <details open><summary><span class="num">1</span>Sell a node, not "infrastructure"</summary><div class="body"><p>One node is a dock, a SURGE Hub, a communications kit, spares, training, and a field representative for a year. It launches, recovers, recharges and services T12s, T38s and Tritons from any sheltered shore.</p><p>Sites in order: Oyster Bay, Quezon, then Mahatao once the dock is proven in rough water. Subic is for training. <a href="#map" data-go="map">See all 30 candidates on the map.</a></p></div></details>
-    <details><summary><span class="num">2</span>Let Washington pay, by the fastest route</summary><div class="body"><ul>
-      <li><b>Route A, a US grant case.</b> The US writes the requirement, buys from Landfall and transfers the equipment. Standard: 85% of such cases developed within 60 days. Use it for a two-node pilot.</li>
-      <li><b>Route B, a financed Foreign Military Sales case.</b> Manila sends a Letter of Request through JUSMAG. Standard: 100 days for a defined order, 150 for a complex one. Offer open 85 days, 3.2% surcharge. Use it for the scale-up.</li>
-      <li><b>Route C, a financed direct contract.</b> Opened in 2026 to major non-NATO allies, including the Philippines. Untested. Keep as an option.</li>
-      <li><b>Congressional notification.</b> Threshold is $50 million for articles and services, with a 30-day review. The pilot sits far below it. Plan notification for the multi-site case.</li>
-      <li><b>Size.</b> Four Tritons were valued at about $13 million, so a $5 to $15 million pilot would look normal. Inferred, not quoted.</li>
-      <li><b>Export controls.</b> Classify each product first and clear any technical brief before a Philippine official sees it.</li></ul></div></details>
-    <details open><summary><span class="num">3</span>Earn consent before the hardware lands</summary><div class="body"><p>The toolkit. Each item borrows a Philippine law, practice or precedent.</p>
-      <div class="tool">
-        <div class="t1"><h4>Environment</h4><ul><li>File voluntarily at every site: national certificate, Palawan's own clearance, Batanes protected-area board.</li><li>Design rule in writing: no dredging, no reclamation, nothing fixed to coral or mangrove, fully removable.</li><li>Reef bond posted in the Philippines that pays in weeks, not years.</li></ul></div>
-        <div class="t2"><h4>Ownership</h4><ul><li>Title to the Armed Forces at delivery. Filipino crews. No US personnel stationed with it.</li><li>Build and maintain with a Philippine partner under the 2024 self-reliance law.</li><li>Share the flag: invite Japan and Australia as co-funders or co-users.</li></ul></div>
-        <div class="t3"><h4>Shared benefit</h4><ul><li>Dual-use agreement with each province: pier and power go to typhoon response.</li><li>Fishers' access guaranteed in writing. Test spare power for ice and cold storage.</li><li>Community fund modelled on mining law's social programs, as a fixed share of contract value.</li></ul></div>
-        <div class="t4"><h4>Process</h4><ul><li>Consult village, town and provincial councils first, and seek Indigenous consent where ancestral land or water is involved.</li><li>Seat fishers, church and local groups on a monitoring team.</li><li>Publish a one-page footprint before any announcement.</li><li>Retire the frontier language in-country.</li></ul></div>
-      </div></div></details>
-    <details><summary><span class="num">4</span>Prove it under a US flag first</summary><div class="body"><p>One US unit buying one node, for Hawaii or an exercise, gives Landfall a government price, a part number and a reference. Then lend a node to a 2027 exercise in the Philippines. The after-action report becomes the requirement.</p></div></details>
-    <details><summary><span class="num">5</span>Put the resource play last</summary><div class="body"><p>The mineral opportunity is real, and it is exactly what the opposition is organized against. Stay out of Palawan mining entirely. Any mineral logistics work should come by Philippine invitation, with a majority-Philippine partner, at a processing site and not a mine.</p></div></details>
-  </section>
+   <section class="ch" id="roadmap"><h2>Four gates to a 2027 award.</h2><p class="sub">Each gate is a decision Landfall makes. Pick a phase to see who to meet and what has to be true before moving on.</p>
+    <div class="track" id="track" role="tablist"></div><div class="stage" id="phase"></div>
+   </section>
 
-  <section id="roadmap"><h2>Roadmap</h2><p class="lead">A first award in 2027 has to pass four gates. Each gate is a decision Landfall makes. Dates are targets.</p>
-    <div class="road">
-      <div class="ph"><b>1. Qualify</b><i>Dec 2026 to Jan 2027</i><ul><li>Classify exports</li><li>Check dock status</li><li>Pick the route</li></ul><div class="gate"><span></span>Gate 1: pursue</div></div>
-      <div class="ph"><b>2. Shape</b><i>Feb to Mar 2027</i><ul><li>JUSMAG, then Hawaii</li><li>Province councils</li><li>Draft requirement</li></ul><div class="gate"><span></span>Gate 2: requirement written</div></div>
-      <div class="ph"><b>3. Prove</b><i>Apr to Jun 2027</i><ul><li>Exercise loan</li><li>Subic demo</li><li>Footprint sheet out</li></ul><div class="gate"><span></span>Gate 3: funding route set</div></div>
-      <div class="ph"><b>4. Case</b><i>Jul to Sep 2027</i><ul><li>Grant case filed</li><li>Clearances filed</li><li>Local partner signed</li></ul><div class="gate key"><span></span>Gate 4: bid decision</div></div>
-      <div class="ph"><b>5. Close</b><i>Oct 2027 to Mar 2028</i><ul><li>Award</li><li>Deliver to Oyster Bay</li><li>Turnover to the AFP</li></ul></div>
-    </div>
-    <div class="grid" style="margin-top:14px">
-      <div class="card"><h3>Who to see, in order</h3><ul><li><b>US side first:</b> Commercial Service in Manila, JUSMAG-Philippines, Task Force Philippines, Indo-Pacific Command, the Maritime Security Consortium, State and DSCA.</li><li><b>Philippine military, with JUSMAG told first:</b> the drone-boat unit at Subic, Marine coastal defense staff, Navy headquarters, the defense department.</li><li><b>Local consent in parallel:</b> provincial governments, Palawan's council, the Batanes board, fishers' associations.</li></ul></div>
-      <div class="card"><h3>Dates that shape the year</h3><ul><li>Balikatan 2026 ran 20 April to 8 May. Expect similar in 2027.</li><li>The Mutual Defense Board meets in August and sets the next year's activities.</li><li>National elections fall in May 2028. Sign before the campaign.</li></ul></div>
-    </div>
-  </section>
+   <section class="ch" id="risks"><h2>What could sink it.</h2><p class="sub">Worst first. Tap a risk for the counter-move.</p><div id="risklist"></div></section>
 
-  <section id="risks"><h2>Risks</h2><p class="lead">Most to least damaging. The top two are within Landfall's control.</p>
-    <div class="card"><ol class="risks">
-      <li><b>The dock is not ready to demo.</b> Lead with the SURGE Hub alone if needed. A failed demo costs more than a late one.</li>
-      <li><b>A backlash forms before the consent work is done.</b> No announcement until local councils are briefed.</li>
-      <li><b>No US contract stands behind the product.</b> Make a US purchase the gate before any Philippine case.</li>
-      <li><b>Nobody writes the requirement.</b> That is the whole job of the first quarter.</li>
-      <li><b>Financing arrives smaller or later.</b> Fiscal 2026 carried at least $100 million against a $500 million ceiling.</li>
-      <li><b>The incumbent bundles support.</b> MARTAC has the boats and a new Subic center. Offer to team first.</li>
-      <li><b>Manila's politics shift.</b> The modernization law lapses in 2027 and a new president arrives in mid-2028.</li></ol></div>
-  </section>
-
-  <section id="fit"><h2>Fit to the role</h2><p class="lead">Measured against the Business Development Manager: Pacific posting.</p>
-    <div class="grid">
-      <div class="card"><h3>Covered</h3><ul><li>The proof-point market and why</li><li>A country capture plan</li><li>The sales, notification and export-control path</li><li>The embassy and host-nation sequence</li></ul></div>
-      <div class="card"><h3>Re-dated and still owed</h3><ul><li>Bid decision moves from end-2026 to Q3 2027</li><li>A closed contract by end-2027 only on Route A</li><li>Landfall's own gate review</li><li>A second plan for Japan or Singapore</li></ul></div>
-      <div class="card"><h3>What a document cannot supply</h3><ul><li>Six years of Pacific defense sales</li><li>Owning a case from request through notification</li><li>Embassy and ministry relationships</li><li>Japanese, and clearance eligibility</li></ul></div>
-    </div>
-  </section>
-
-  <section id="open"><h2>Open questions</h2><div class="card"><ul>
-    <li>Is the dock built and tested, and to what sea state?</li>
-    <li>Does Landfall hold any US government contract today?</li>
-    <li>What does one node cost, and how many can be built in 2027?</li>
-    <li>How is each product classified for export?</li>
-    <li>Which US account paid for the Tritons and Devil Rays?</li>
-    <li>Does a movable node need a full environmental certificate at each site?</li>
-    <li>Is there still a way into Balikatan 2027?</li></ul>
-    <p style="margin-top:10px;color:var(--mute);font-size:14px">The coastline figure and the Philippine legal references come from general knowledge and need local counsel. Nothing here is legal advice.</p></div>
-  </section>
-
-  <section id="sources"><h2>Sources</h2><details><summary>Show the source list</summary><div class="body src" id="srcs"></div></details></section>
+   <section class="ch" id="fine"><h2>Fine print.</h2>
+    <details class="fine"><summary>How this measures up to the job posting</summary><div class="cols">
+      <div><h4>Covered</h4><span class="small">The proof-point market. A country capture plan. The sales, notification and export path. The embassy and host-nation sequence.</span></div>
+      <div><h4>Moved</h4><span class="small">The posting wanted a bid decision by the end of 2026. This plan puts it in the third quarter of 2027.</span></div>
+      <div><h4>Cannot come from a document</h4><span class="small">Six years of Pacific defense sales, a case personally run through notification, embassy relationships, Japanese, clearance eligibility.</span></div></div></details>
+    <details class="fine"><summary>What nobody outside Landfall can answer yet</summary><ul class="tight small"><li>Is the dock built and tested, and in what sea state?</li><li>Does Landfall hold any US government contract?</li><li>What does one node cost, and how many can be built in 2027?</li><li>How is each product classified for export?</li><li>Which US account paid for the boats already delivered?</li><li>Is there still a way into the spring 2027 exercise?</li></ul></details>
+    <details class="fine"><summary>Sources and caveats</summary><p class="small" style="margin-top:10px">Desk research as of 3 December 2026. The pilot size is inferred from two recent US-funded transfers. The Philippine legal references and the 30-site shortlist come from general knowledge and need checking by local counsel. Some sources were read only as search previews.</p><div class="src" id="srcs"></div></details>
+   </section>
+  </div>
+ </div>
 </div>
 
-<div class="view" id="v-map" hidden>
-  <p class="note"><b>30 candidate sites, ranked.</b> A desk shortlist built from general knowledge of Philippine geography and bases, not a survey. Rank weighs mission value, how hard local consent will be, and whether a military or port site already exists. Coordinates are approximate. Verify every entry before use.</p>
-  <div class="mapwrap">
-    <div id="map"></div>
-    <div class="panel">
-      <div class="filters" id="filters"></div>
-      <div id="detail"></div>
-      <div id="list"></div>
-      <div class="legend"><span><i class="c1"></i>Start here</span><span><i class="c2"></i>Expand</span><span><i class="c3"></i>Disaster and access</span><span><i class="c4"></i>Resources, last</span><span>Consent: <i class="Low"></i>low <i class="Medium"></i>medium <i class="High"></i>high difficulty</span></div>
-    </div>
-  </div>
-</div>
-</main>
-<footer>Independent desk research as of 3 December 2026. Not affiliated with, endorsed by, or prepared at the request of Landfall. Figures come from public sources listed above; some were read only as search previews.</footer>
+<div class="view" id="v-map" hidden><div class="wrap mapv">
+  <p class="note"><b>Thirty candidate sites, ranked.</b> A desk shortlist, not a survey. Rank weighs mission value, how hard local consent will be, and whether a base or port already exists. Coordinates are approximate.</p>
+  <div class="mapwrap"><div id="map"></div>
+   <div class="panel"><div class="chips" id="filters" style="margin-bottom:10px"></div><div id="detail"></div><div id="list"></div>
+    <p class="small" style="margin:8px 0 0">Square at right shows how hard consent will be: empty is low, grey is medium, solid is high.</p></div></div>
+</div></div>
+
+<footer><div class="wrap">Independent analysis. Not affiliated with, endorsed by, or prepared at the request of Landfall.</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
-const TIERS={1:"Start here",2:"Expand",3:"Disaster and access",4:"Resources, last"};
-// [name, place, lat, lon, tier, consent, why, consent note]
+const $=id=>document.getElementById(id);
+const TIERS={1:"Start here",2:"Expand",3:"Disaster and access",4:"Minerals, last"};
 const S=[
 ["Naval Detachment Oyster Bay","Ulugan Bay, Puerto Princesa, Palawan",10.06,118.79,1,"Medium","Main launch point for South China Sea operations. A US-funded boat shed sized for T38s is going in, and a T12 has operated here.","Mangrove bay. Fishers opposed a naval build-up here in 2013. Needs Palawan's own clearance."],
 ["Naval Operating Base Subic","Subic Bay, Zambales",14.81,120.29,1,"Low","Home of the Navy's drone-boat unit and MARTAC's new training center. Best place for training, acceptance and a first demo.","Existing naval base inside a freeport."],
@@ -260,7 +248,6 @@ const S=[
 ["Claver (Taganito)","Surigao del Norte",9.57,125.73,4,"High","Heart of the Caraga nickel belt, with one of the country's two nickel processing plants.","Mining is contested and Indigenous communities hold rights here. By invitation only."],
 ["Isabel","Leyte",10.93,124.43,4,"Medium","Home of the country's only copper smelter, in an industrial estate with its own port.","Existing industrial zone. A processing site, not a mine."]
 ].map((a,i)=>({rank:i+1,name:a[0],place:a[1],lat:a[2],lon:a[3],tier:a[4],consent:a[5],why:a[6],note:a[7]}));
-
 const SRC=[
 ["Landfall: Manufactured Destiny","https://landfall.com/blog/manufactured-destiny"],["Landfall careers","https://landfall.com/careers"],["First Order Effects","https://firstordereffects.com/about"],
 ["USNI: drone boats to the Philippine Marines","https://news.usni.org/2026/11/12/u-s-transfers-unmanned-surface-vessels-to-philippine-marine-corps"],
@@ -284,40 +271,101 @@ const SRC=[
 ["RFA: Batanes residents","https://www.rfa.org/english/news/southchinasea/south-china-sea-05012024145826.html"],
 ["DFA: Tubbataha compensation","https://dfa.gov.ph/index.php/newsroom/dfa-releases/5418-statement-on-us-government-compensation-for-tubbataha-reef"]
 ];
-document.getElementById("srcs").innerHTML=SRC.map(s=>`<p><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></p>`).join("");
+$("srcs").innerHTML=SRC.map(s=>`<p><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></p>`).join("");
 
-// tabs
+/* hero chart */
+const PH="M299.2 649.0L301.1 651.2L299.9 652.2L298.5 651.6L297.5 650.3L299.2 649.0ZM339.9 630.6L341.4 630.2L341.3 630.8L338.2 631.9L334.9 628.9L339.9 630.6ZM491.7 594.1L490.8 596.1L489.9 594.5L488.9 589.9L487.3 589.4L487.0 588.3L488.7 584.2L491.4 586.6L491.7 594.1ZM381.6 576.7L380.5 576.4L380.5 578.0L377.1 579.4L376.5 580.3L375.6 580.2L374.7 578.2L375.0 575.3L376.0 574.8L378.1 576.1L378.9 574.5L381.6 576.7ZM499.4 484.6L500.0 485.0L499.0 489.0L497.7 489.3L498.0 488.7L496.9 488.4L497.5 487.9L496.6 487.6L496.6 486.8L497.5 485.4L497.3 481.6L498.9 481.8L498.9 484.2L499.4 484.6ZM522.1 580.0L524.0 580.9L518.4 589.4L517.6 592.7L513.5 592.0L511.9 594.0L511.7 596.3L513.3 598.0L513.5 600.3L511.9 600.0L509.4 595.3L507.3 595.0L507.4 596.7L506.6 595.9L508.0 599.8L510.0 602.2L508.8 607.3L507.7 620.6L507.2 620.5L506.7 617.5L505.3 616.5L505.2 614.8L503.8 612.3L503.1 606.4L503.6 602.1L502.9 598.3L500.7 597.3L499.3 595.2L499.3 591.7L496.0 588.0L494.1 581.8L493.8 578.0L492.4 578.0L486.9 581.7L485.8 588.4L483.3 590.5L480.7 591.4L479.6 595.5L476.5 599.5L475.5 605.0L476.6 608.4L477.8 608.5L477.6 607.3L481.7 611.5L482.4 611.0L483.8 612.0L484.2 614.9L488.5 626.0L488.2 630.4L486.9 634.0L480.3 642.9L477.9 647.3L475.4 649.1L472.8 648.8L472.0 643.7L470.0 642.9L469.5 641.3L467.9 640.0L468.9 636.9L471.7 632.8L470.6 628.3L466.9 627.7L463.6 637.5L458.4 637.5L446.6 632.9L438.3 627.6L431.4 624.6L429.7 623.1L428.7 620.9L424.6 615.9L423.1 610.8L423.9 609.9L423.2 600.0L422.4 599.6L421.7 600.6L420.4 599.2L420.8 593.4L422.9 587.4L426.9 584.9L430.4 580.8L430.5 577.4L431.4 575.9L428.6 575.4L424.3 567.9L420.1 565.1L418.3 564.0L413.7 563.6L410.1 559.6L405.6 558.4L400.6 559.5L400.0 559.9L400.2 561.3L402.1 563.6L401.7 565.5L398.3 567.2L398.1 569.0L396.8 568.4L396.5 569.1L400.3 573.9L400.6 575.7L399.6 577.2L396.1 575.2L393.8 572.7L393.7 571.2L392.3 571.0L389.9 572.8L388.2 571.5L387.7 569.1L389.6 568.4L390.0 567.0L388.2 565.5L387.4 562.4L384.7 565.8L383.0 573.1L380.8 572.6L379.5 570.1L377.8 571.7L378.0 573.0L377.0 573.6L375.1 573.4L375.3 572.6L374.3 572.4L374.6 571.1L375.3 570.5L376.0 570.9L376.1 570.0L375.1 568.3L374.7 565.1L375.4 562.3L375.0 561.7L372.5 561.8L371.2 560.5L367.8 561.0L363.6 564.2L360.9 567.6L360.5 568.8L362.6 568.8L361.9 571.1L360.9 572.0L360.8 570.3L357.7 573.1L357.3 573.9L358.3 577.1L357.1 578.7L355.3 579.2L354.6 580.2L353.2 588.0L349.7 594.8L348.3 596.1L345.2 595.3L341.3 592.8L339.7 589.7L339.7 586.4L341.1 583.3L345.5 580.0L345.8 579.3L344.9 578.4L345.5 573.9L346.7 570.9L349.4 568.4L348.1 567.9L348.4 564.0L347.4 562.2L348.7 559.4L353.5 552.8L360.8 549.3L367.1 548.3L369.1 547.4L370.2 545.4L370.6 546.8L372.3 547.4L380.6 545.5L383.3 542.7L381.3 541.0L381.0 539.7L382.6 538.3L382.5 536.1L384.3 532.4L386.0 531.2L390.3 530.3L392.2 531.2L395.1 530.7L397.2 526.6L398.5 526.8L399.7 526.0L398.2 523.1L402.7 524.1L403.1 527.1L404.9 527.6L405.4 528.7L406.8 525.1L407.5 525.3L407.3 526.0L411.0 526.9L411.6 527.9L412.4 527.7L415.6 533.9L417.2 545.4L412.7 549.7L409.4 550.5L409.2 553.4L420.6 545.3L430.8 543.5L432.5 540.7L431.9 539.0L434.3 531.4L437.6 527.7L440.1 527.0L440.5 528.7L442.3 529.1L444.5 531.2L447.4 531.4L446.6 534.7L447.7 533.0L449.5 533.1L451.2 532.0L451.9 527.4L450.9 525.1L452.5 522.6L452.2 514.1L453.3 511.6L457.5 512.2L461.9 515.3L465.4 518.8L468.1 517.0L468.5 513.6L467.8 511.2L468.9 508.5L471.3 511.4L473.0 512.2L478.1 512.8L481.4 511.0L482.0 504.4L479.0 495.8L476.4 484.8L476.6 482.7L478.8 479.1L480.6 480.8L483.8 481.8L484.7 486.1L485.9 487.5L487.9 487.9L487.6 488.4L488.6 488.9L490.3 488.9L491.3 490.1L493.9 490.5L497.3 492.3L498.0 493.9L498.9 492.8L498.6 494.1L496.3 495.8L498.2 496.7L499.6 496.1L499.7 499.0L502.1 502.2L505.5 501.6L507.7 499.7L508.7 500.4L507.4 503.3L506.9 508.3L508.3 509.1L512.1 513.7L512.8 517.6L513.3 517.8L511.5 521.3L509.0 522.6L510.1 524.1L509.8 524.6L507.6 524.5L505.3 525.8L504.2 527.7L506.0 530.9L508.8 531.2L509.3 530.9L508.4 529.8L514.3 530.3L515.7 532.3L515.9 533.4L514.3 533.8L514.7 536.2L512.9 538.1L515.0 540.3L513.1 543.4L514.0 544.5L518.0 542.8L517.6 546.8L518.1 548.2L517.1 548.7L516.7 550.2L517.6 552.8L515.3 554.7L514.9 556.6L515.7 558.6L519.0 562.2L522.6 563.2L522.1 567.0L523.6 573.4L521.9 575.0L522.9 576.4L522.1 580.0ZM472.3 473.2L472.7 474.7L471.4 475.2L468.6 470.6L466.2 468.5L465.7 466.8L466.2 465.4L469.3 466.8L472.3 473.2ZM436.6 444.4L436.6 446.9L433.5 448.4L432.9 447.9L433.8 446.1L435.0 443.6L436.6 444.4ZM440.0 443.5L442.1 445.4L441.6 446.3L439.8 446.7L437.7 446.1L437.7 444.6L438.8 443.5L440.0 443.5ZM493.0 442.6L493.1 443.6L491.3 444.0L488.3 442.3L487.3 440.9L488.5 439.3L489.4 439.7L490.6 442.3L493.0 442.6ZM251.1 429.2L251.8 431.4L250.4 431.7L249.2 430.2L249.2 428.1L251.1 429.2ZM250.4 424.0L251.0 425.0L249.3 426.5L248.6 425.7L250.4 424.0ZM445.2 409.4L446.1 410.7L445.6 412.5L444.9 412.8L441.5 412.4L440.2 413.0L437.8 410.1L435.5 404.8L438.5 404.2L442.9 405.0L445.2 409.4ZM453.6 406.7L455.1 407.8L454.3 410.5L453.3 408.9L452.5 409.2L451.9 407.8L452.5 408.1L452.5 407.4L451.6 406.3L450.6 406.0L449.9 404.2L450.6 403.2L452.6 404.6L453.6 406.7ZM355.3 135.8L356.3 138.5L355.6 142.0L350.3 148.0L350.8 152.6L349.0 162.5L349.7 163.4L350.0 168.2L351.7 173.0L353.1 174.9L353.5 177.6L354.9 177.6L355.9 178.4L358.0 177.8L358.8 179.3L359.8 179.3L360.9 181.3L359.7 181.0L360.0 186.1L361.2 187.4L363.2 186.4L364.3 188.4L362.1 192.4L361.8 196.2L360.1 200.2L354.9 210.1L352.9 211.8L352.6 213.6L351.7 214.6L352.1 216.2L352.6 215.4L351.1 219.3L351.4 220.3L352.6 219.2L351.7 222.6L350.5 222.8L346.6 226.7L346.0 228.9L343.5 230.7L344.9 227.3L346.9 226.1L347.6 223.7L348.9 223.0L349.0 221.5L347.9 221.5L347.0 221.8L346.3 224.4L338.4 227.2L337.0 228.4L333.9 228.9L329.7 233.2L327.2 234.7L326.2 238.8L327.1 241.1L329.3 241.7L329.7 242.5L327.8 245.0L329.2 245.6L327.1 246.9L326.1 249.0L324.0 250.7L323.1 254.5L321.3 257.1L319.9 256.9L319.5 259.7L320.7 262.7L323.4 264.7L324.4 269.5L328.6 277.1L327.8 277.6L333.0 282.8L329.2 283.9L328.3 285.0L328.3 286.8L330.4 295.3L333.0 298.1L333.2 300.8L334.2 302.1L333.2 304.5L335.1 307.0L341.1 312.2L352.6 315.8L352.8 314.7L350.8 312.5L355.2 313.2L355.2 311.9L355.9 311.4L351.8 308.5L350.0 305.3L350.8 306.1L351.2 304.6L353.2 304.1L353.9 302.1L354.2 306.5L354.8 307.0L355.2 306.4L355.3 308.3L357.1 306.8L356.6 304.0L357.6 304.2L357.3 303.1L358.4 302.9L358.0 301.5L360.0 299.0L360.5 299.3L362.1 298.1L363.9 299.0L363.3 298.1L364.3 298.1L367.1 299.0L367.3 300.0L368.0 299.6L368.8 300.6L369.1 300.1L370.6 300.4L369.9 299.3L370.2 298.0L371.2 298.1L371.9 299.3L373.0 298.7L375.0 300.5L377.8 301.4L378.9 303.5L380.1 303.9L383.2 307.8L384.4 308.1L384.0 311.1L385.8 312.5L386.1 316.0L384.8 317.5L384.7 321.0L387.0 323.1L391.4 322.8L394.5 320.4L395.0 319.2L393.7 315.8L395.4 314.4L395.8 312.7L395.0 314.3L394.0 314.6L391.2 312.3L392.6 311.4L392.0 311.1L392.9 310.8L392.6 309.3L395.0 310.0L394.4 309.1L395.8 309.1L395.7 308.0L396.8 310.3L396.2 311.4L397.9 310.5L397.4 311.6L398.2 311.6L399.0 315.8L400.0 313.5L401.4 314.0L402.0 315.2L403.7 315.0L409.3 316.6L410.6 314.6L412.5 317.4L417.2 320.1L419.1 320.4L420.6 322.4L420.4 323.4L419.3 322.3L418.9 322.9L416.3 322.3L413.8 324.5L411.7 323.6L408.7 323.3L408.0 323.9L404.9 323.1L403.3 327.8L403.8 328.0L403.7 329.5L404.7 329.1L406.4 331.4L409.3 333.2L411.0 335.4L411.7 338.4L413.8 339.7L414.8 342.3L414.9 341.6L416.2 342.8L412.7 343.0L412.0 345.8L412.8 347.6L411.8 348.3L411.8 349.5L413.8 349.8L417.2 346.2L422.1 348.8L424.9 351.6L426.3 349.0L429.0 349.7L429.0 351.2L427.7 352.0L426.3 355.3L427.3 360.1L426.9 364.9L425.2 366.8L425.5 368.2L424.9 368.6L425.5 369.7L422.1 370.5L420.1 369.3L419.1 367.1L417.0 366.2L415.6 363.4L415.6 359.9L413.7 358.7L415.5 358.4L416.5 357.1L418.3 358.3L419.4 358.0L419.7 357.0L421.8 356.8L422.9 355.5L422.8 353.8L420.1 353.9L417.6 353.0L415.5 356.5L413.4 357.4L412.5 356.8L411.0 358.2L410.6 357.1L411.3 356.4L409.7 356.4L410.0 357.4L409.2 356.6L410.0 354.7L407.5 356.6L402.4 353.4L399.9 350.5L397.8 350.2L394.4 351.2L393.6 347.2L394.7 344.1L394.4 342.6L390.2 337.6L390.5 336.6L389.3 334.1L385.3 331.9L381.6 330.9L377.2 327.8L375.4 325.8L377.4 324.2L373.0 320.6L373.7 320.4L373.0 319.6L370.6 318.7L369.1 318.9L369.1 317.5L366.4 315.8L364.6 313.5L363.8 314.6L360.0 313.5L359.8 314.1L363.6 319.2L363.6 322.6L362.8 322.4L362.6 323.1L363.1 325.9L368.5 330.5L368.4 331.2L365.9 329.5L369.2 334.4L369.9 336.8L370.6 342.8L366.6 345.0L363.3 342.4L363.9 339.6L363.2 337.3L358.1 330.0L356.2 328.3L353.8 328.3L353.8 327.8L351.2 327.1L348.3 321.9L346.0 319.8L345.8 320.6L343.1 319.5L341.3 317.9L336.9 316.0L335.4 314.1L333.0 313.3L331.6 314.9L323.5 317.9L321.6 320.2L321.6 323.9L322.7 324.2L321.4 325.7L319.2 325.3L315.5 328.2L310.8 326.4L307.8 327.2L306.4 326.9L306.0 326.3L306.7 323.1L306.1 321.6L304.3 320.6L300.2 324.3L299.9 323.3L301.9 320.6L301.1 319.8L301.2 316.7L299.8 315.5L293.0 314.9L293.7 317.8L291.4 317.7L291.8 320.6L290.9 320.6L290.1 319.5L289.1 313.3L290.4 312.3L289.7 311.3L289.8 307.9L288.3 306.7L288.8 305.7L288.0 305.0L289.1 304.8L288.5 304.0L290.1 301.2L293.5 300.1L299.8 293.7L301.8 293.4L303.9 291.4L303.9 289.7L302.2 285.3L300.8 283.3L298.4 281.6L290.6 280.5L289.8 277.1L289.8 278.7L288.7 279.3L289.2 276.6L288.4 275.9L288.0 278.5L287.1 278.0L286.9 278.5L286.6 283.9L288.3 286.0L289.0 291.8L288.5 293.3L287.6 294.3L284.7 294.3L283.8 295.2L281.2 293.7L280.2 291.6L280.0 287.2L276.7 285.8L275.0 282.8L276.2 282.1L275.2 280.9L277.0 278.9L273.8 276.8L272.4 281.7L270.5 281.3L268.7 279.8L269.4 278.9L268.7 279.3L267.7 276.2L267.6 269.5L266.3 263.8L265.6 263.2L265.8 261.3L263.8 257.7L261.1 254.8L262.0 253.9L261.7 252.7L263.2 252.9L264.1 251.5L261.7 247.6L262.4 244.4L260.4 242.3L261.4 241.5L261.4 237.1L259.9 234.0L258.9 233.8L256.6 235.4L256.1 234.2L256.1 229.6L256.9 226.5L256.1 225.1L256.1 223.4L257.0 219.1L258.2 217.3L262.2 216.7L262.7 218.2L261.7 221.9L269.0 225.7L269.7 229.2L271.0 230.2L273.6 230.7L277.0 229.8L277.6 230.2L277.3 231.3L278.6 229.6L279.7 229.8L279.7 229.1L278.3 229.4L278.4 228.8L281.1 225.9L281.1 222.8L279.4 220.3L279.4 221.1L278.7 220.3L277.3 212.2L277.6 210.2L276.3 207.6L277.6 207.4L278.3 203.5L278.0 199.2L282.5 192.7L281.2 183.1L281.5 179.1L282.9 176.5L281.2 171.2L278.8 170.5L278.6 169.7L279.4 164.9L281.6 163.5L281.8 162.2L280.8 160.7L282.1 159.1L282.2 155.3L284.2 151.8L283.9 148.4L288.1 139.0L287.8 131.9L289.4 130.5L292.5 130.6L295.7 129.5L296.0 127.1L297.3 126.2L298.8 126.4L301.1 129.3L308.8 126.3L311.3 127.0L315.0 129.8L327.8 136.6L330.0 139.5L329.7 137.2L337.9 140.5L342.7 140.6L345.2 139.2L346.7 136.8L348.0 136.3L349.7 131.2L352.8 131.4L353.5 134.3L355.3 135.8ZM275.3 661.3L274.1 667.4L272.8 666.5L272.7 663.8L271.2 664.7L270.3 663.3L269.4 665.7L266.6 665.6L265.8 666.8L264.8 666.9L263.8 669.0L262.5 668.5L261.3 669.6L258.9 670.0L258.2 667.1L263.4 664.4L264.2 663.1L269.0 661.6L269.4 660.4L273.4 658.0L274.1 658.8L274.2 661.2L275.3 661.3ZM288.5 616.8L289.2 618.0L288.1 621.9L286.9 622.5L284.6 621.6L286.0 620.9L288.5 616.8ZM355.2 606.7L356.7 607.9L352.8 609.2L351.0 614.0L342.2 615.8L341.7 614.2L339.0 611.9L338.7 609.0L336.5 608.3L336.1 607.2L337.3 605.3L341.7 604.8L344.5 602.5L346.3 602.3L355.2 606.7ZM208.4 591.7L207.8 591.5L208.1 592.8L207.1 593.2L204.5 592.4L204.3 590.9L207.4 590.1L208.3 590.6L208.4 591.7ZM151.7 549.7L152.0 551.6L151.2 552.3L151.7 557.1L150.6 558.6L149.4 559.1L149.4 560.1L148.2 559.7L148.5 559.1L146.7 555.1L147.0 549.5L147.7 550.9L148.9 549.5L151.3 549.2L151.7 549.7ZM149.6 549.3L148.2 547.9L150.2 546.6L150.6 547.0L151.0 548.6L149.6 549.3ZM155.0 544.9L156.4 545.3L155.7 546.0L154.3 545.2L155.0 544.9ZM161.2 539.1L162.3 539.9L162.2 543.7L159.8 544.6L158.9 541.3L159.5 539.1L161.2 539.1ZM157.9 539.4L158.8 539.5L157.9 540.7L155.8 541.5L155.8 540.0L157.9 538.2L157.9 539.4ZM452.3 504.0L453.3 505.8L453.0 508.1L451.9 508.9L451.1 508.3L448.0 507.0L446.6 504.7L447.0 503.3L449.4 502.0L450.9 502.4L452.3 504.0ZM410.0 505.4L410.9 506.0L410.0 507.0L408.2 507.1L407.8 508.1L405.4 507.7L401.4 505.2L401.3 504.1L402.3 503.2L403.8 503.5L406.5 501.5L406.6 500.4L407.8 500.2L410.1 502.7L409.4 504.0L410.0 505.4ZM506.3 478.8L506.9 480.5L504.6 481.6L501.5 481.0L501.8 481.8L498.6 478.0L499.6 478.0L500.4 477.4L499.4 476.9L499.3 475.9L502.7 469.6L505.2 475.9L504.2 477.7L506.3 478.8ZM443.9 477.2L443.2 477.5L446.1 480.0L445.0 482.5L442.1 482.4L441.2 481.2L438.5 483.4L437.8 485.6L435.0 487.3L424.3 488.2L417.6 486.7L416.5 485.5L416.9 483.1L414.2 482.4L414.1 480.8L415.1 478.3L417.3 475.4L418.4 475.4L419.1 474.4L423.8 472.8L424.6 470.1L426.3 469.4L426.3 468.4L428.3 466.5L434.8 465.6L435.5 466.0L435.6 467.6L437.3 465.9L438.1 467.7L444.7 471.0L443.5 475.0L444.6 476.2L443.9 477.2ZM488.9 475.5L488.7 476.8L487.3 476.9L486.5 474.4L484.7 473.3L485.2 473.3L484.9 472.3L483.5 471.6L484.1 469.8L484.5 470.2L484.9 469.6L484.1 468.4L481.1 469.5L480.2 467.9L480.9 463.7L482.0 464.0L481.4 461.2L481.1 459.3L482.8 458.7L482.8 456.9L484.7 457.1L485.4 453.8L486.2 453.5L487.0 454.7L487.5 457.4L486.6 461.2L485.8 462.1L486.9 463.4L486.5 465.0L487.6 465.1L487.2 466.9L488.5 469.2L487.5 471.1L487.5 473.7L488.9 475.5ZM263.7 447.9L266.0 449.4L264.9 450.8L263.7 450.6L263.4 451.4L262.0 449.8L262.2 452.7L260.7 453.4L258.0 454.2L257.3 453.8L256.9 450.6L255.9 450.3L259.7 446.2L263.7 447.9ZM371.5 442.6L372.5 444.2L372.5 446.4L369.7 453.1L366.8 454.7L366.8 453.6L364.6 455.2L364.0 453.2L362.6 452.3L365.3 450.0L364.6 449.9L364.3 448.3L366.1 445.4L368.0 444.6L369.8 441.5L371.5 442.6ZM405.1 438.8L404.9 440.9L402.8 444.8L401.7 450.0L396.9 456.3L394.0 468.3L388.8 477.3L389.3 484.1L387.9 487.3L389.6 488.4L389.3 489.5L389.1 488.7L387.9 489.9L390.2 490.9L390.5 492.5L392.6 494.2L393.1 496.0L395.2 498.3L395.5 499.9L394.4 503.4L391.7 507.7L389.1 509.4L384.0 510.6L382.3 510.1L380.1 507.1L377.7 499.1L376.0 497.7L371.9 497.2L367.1 494.7L363.1 489.5L361.6 485.8L360.9 485.1L360.2 485.6L360.5 483.5L359.4 484.0L359.7 479.7L359.1 478.5L361.6 473.3L364.6 472.5L368.8 473.3L371.3 472.5L374.2 469.9L375.1 469.2L376.0 469.7L377.7 468.0L377.1 462.9L377.7 458.0L375.4 451.4L379.2 448.1L381.6 443.1L381.6 439.8L380.8 438.9L381.3 436.9L382.5 435.7L386.1 435.0L391.0 432.1L392.9 432.2L396.1 434.2L398.5 433.9L398.5 435.2L400.2 434.3L403.1 435.2L403.8 437.4L405.1 438.8ZM423.6 438.6L422.5 442.1L423.9 448.4L423.1 449.0L423.4 452.6L422.1 455.8L422.4 457.1L421.5 457.7L421.0 456.9L420.7 459.0L417.5 460.7L416.2 462.3L413.7 462.9L410.9 465.7L410.3 467.8L408.3 469.2L407.3 476.5L406.2 477.3L401.4 490.1L397.2 495.0L395.5 495.7L395.2 494.8L395.0 491.7L396.9 480.6L398.8 475.1L397.6 474.3L397.8 473.1L398.8 473.0L399.2 470.5L403.1 466.2L406.4 458.7L411.0 452.3L410.7 450.5L412.5 446.4L415.9 441.9L419.1 433.2L418.6 430.9L419.6 428.1L420.7 428.9L419.8 425.7L420.6 424.2L423.5 420.9L424.6 421.3L423.4 426.8L421.7 428.9L422.4 429.8L423.9 429.4L423.8 434.8L424.5 436.9L423.6 438.6ZM413.9 424.8L414.5 426.1L411.8 426.5L410.3 422.3L411.3 420.7L412.1 420.5L413.9 424.8ZM252.7 449.9L254.8 451.3L254.2 452.2L252.5 452.7L249.0 456.8L244.5 456.9L241.3 458.2L237.6 461.5L235.8 464.8L235.1 468.6L234.1 469.8L229.4 471.6L221.6 473.1L219.5 474.4L217.7 474.6L216.7 476.5L218.1 480.5L217.8 482.7L216.1 482.3L216.0 480.8L214.9 481.0L215.4 484.3L216.4 484.1L217.0 485.3L216.0 485.4L214.7 488.7L213.7 489.0L206.7 499.7L204.3 501.1L201.2 504.7L194.8 505.8L192.8 506.8L191.8 510.0L191.1 510.1L188.0 516.5L183.9 518.8L177.9 524.4L174.5 525.4L170.4 525.5L170.2 528.1L168.5 531.7L167.6 532.0L166.8 531.4L161.9 533.2L156.1 538.6L155.7 537.4L157.1 534.5L157.1 532.0L158.9 528.5L158.6 527.6L159.3 527.8L162.4 522.8L165.4 521.1L168.8 516.0L172.7 512.3L174.0 509.7L176.2 508.7L176.9 509.4L178.2 508.9L179.3 506.6L179.0 506.0L182.3 503.9L183.1 502.0L187.0 501.3L187.6 502.7L192.7 498.3L192.7 496.6L195.0 495.2L195.9 492.9L200.2 488.8L201.5 485.6L203.9 484.8L208.1 481.0L213.5 473.0L213.0 472.1L215.7 470.6L217.5 466.8L217.8 468.7L217.3 469.2L217.8 469.8L218.7 470.0L219.9 468.7L219.4 466.5L219.5 464.2L223.9 463.6L224.9 462.6L224.6 460.7L227.5 459.6L227.8 458.0L225.8 458.2L225.7 457.3L227.0 455.8L229.4 456.3L229.8 455.1L230.6 455.0L229.8 453.9L230.1 453.1L231.2 452.5L231.7 456.5L235.5 452.6L237.4 451.7L236.2 449.8L237.1 450.0L238.6 449.0L240.0 443.1L238.9 441.1L237.2 441.1L236.9 439.0L235.3 437.9L236.5 436.3L235.4 435.4L235.5 434.0L236.2 435.0L237.9 434.7L237.4 437.0L238.8 436.9L238.5 437.7L239.5 439.1L240.0 438.8L242.3 441.5L242.8 441.2L243.8 442.9L244.8 442.7L243.7 440.2L244.1 438.4L240.3 436.9L240.6 434.7L238.9 434.3L239.2 431.1L240.6 431.9L239.2 428.4L239.6 427.9L241.3 429.8L242.7 429.8L243.4 427.1L241.6 424.5L242.7 424.1L243.3 422.9L243.1 419.4L244.7 418.2L245.7 415.2L246.4 415.5L246.9 418.4L247.5 419.0L248.0 418.5L248.8 421.5L246.6 427.3L248.5 429.6L248.9 431.4L248.3 431.9L246.6 431.5L246.2 436.6L247.2 439.2L249.7 438.5L250.0 439.0L249.6 445.1L252.0 445.0L252.5 445.9L251.3 445.9L252.7 449.9ZM260.4 411.4L260.4 414.4L259.0 416.9L259.0 415.0L257.6 414.7L256.6 415.7L254.5 413.6L254.9 412.9L256.6 414.4L257.2 412.2L258.2 413.6L258.6 413.1L259.0 413.6L259.4 412.3L258.7 411.7L260.4 411.4ZM471.4 459.1L471.0 461.6L469.8 461.9L466.4 460.8L466.7 464.6L464.3 462.9L462.4 458.9L462.4 457.4L460.5 456.7L460.8 464.0L462.4 470.0L462.0 471.2L456.3 466.6L452.2 465.9L451.6 464.6L452.7 459.0L450.5 455.2L453.0 444.8L452.2 439.2L448.8 434.4L446.0 431.9L443.2 432.7L443.7 434.8L441.9 437.1L440.1 435.8L439.4 436.0L438.8 434.6L437.4 434.8L438.1 431.9L436.9 429.4L438.1 426.9L437.6 419.9L436.9 420.0L435.6 418.8L435.5 417.8L436.2 417.0L434.9 416.3L435.3 416.1L433.3 410.9L434.6 409.7L439.1 414.1L440.5 416.6L441.4 414.2L443.0 415.7L444.0 418.2L446.4 419.8L448.2 419.9L450.8 418.8L454.9 414.7L458.4 415.2L459.9 416.3L459.8 420.9L461.6 421.9L461.7 422.9L462.4 422.1L461.9 425.0L463.0 431.6L461.3 438.2L461.3 441.8L465.5 443.9L466.0 445.4L468.4 447.9L468.6 454.7L469.3 456.0L470.9 456.7L471.4 459.1ZM389.3 412.8L388.9 416.8L387.5 418.5L387.1 421.3L387.8 424.7L387.0 425.9L384.3 425.5L383.9 427.6L380.8 430.6L380.3 429.4L379.8 430.9L378.4 430.6L377.4 431.4L377.4 430.9L374.4 432.9L374.9 437.0L373.5 439.6L372.0 440.4L370.8 439.9L368.3 441.1L366.7 444.0L352.5 446.3L347.6 449.2L345.2 453.3L342.9 454.8L341.7 454.7L341.0 453.3L341.0 451.7L343.1 447.0L342.8 443.6L341.3 440.2L342.8 435.8L345.5 431.3L345.3 420.0L346.0 418.4L347.9 405.7L347.0 403.0L337.9 401.2L339.3 399.2L339.6 396.3L342.1 394.7L344.5 395.9L347.3 398.6L352.6 400.0L356.7 402.6L358.8 402.9L360.8 405.7L363.6 408.1L366.0 409.0L368.0 411.7L369.2 410.9L369.4 409.2L371.2 410.3L370.8 409.6L372.2 408.3L371.9 407.6L376.1 407.8L377.1 408.4L377.8 410.1L380.5 411.1L377.8 413.4L377.8 414.1L378.8 414.5L386.2 410.8L389.1 408.1L389.1 410.5L387.5 412.1L388.5 412.2L388.5 413.0L389.3 412.8ZM266.5 396.3L268.9 397.6L267.5 397.8L267.0 399.3L268.7 400.5L267.6 401.5L268.2 402.4L267.5 403.6L264.2 405.5L263.8 402.6L264.9 403.4L264.6 402.4L265.8 400.7L264.6 400.2L264.5 401.0L262.8 401.0L261.7 399.0L262.5 398.5L260.7 396.3L259.9 393.8L261.3 394.4L262.4 392.8L263.9 394.8L266.7 395.0L265.6 395.6L266.5 396.3ZM279.1 390.8L279.4 391.3L278.3 392.2L276.3 391.9L274.9 392.5L271.1 390.8L270.8 393.0L270.0 393.3L268.7 391.9L266.3 392.0L263.2 388.5L262.0 384.2L261.4 383.7L260.1 385.6L259.6 385.3L260.4 384.2L260.6 382.0L261.8 381.4L262.5 380.9L260.8 381.2L260.8 379.7L261.1 379.1L262.7 379.3L263.1 380.9L265.8 381.5L268.7 384.0L270.0 384.2L269.3 385.3L273.2 387.5L274.3 387.0L274.5 383.2L275.6 386.7L277.3 387.0L279.0 388.8L279.0 389.9L277.9 391.1L279.1 390.8ZM370.5 375.9L369.8 379.3L367.5 380.9L365.3 379.3L363.6 376.9L361.8 376.5L360.5 375.6L360.2 373.5L362.5 372.3L368.4 372.6L370.5 375.9ZM488.6 426.1L491.3 429.9L490.6 431.1L488.9 430.0L488.5 427.3L486.2 426.0L484.2 427.3L482.8 425.7L481.8 426.2L481.4 428.4L479.6 426.9L477.3 428.4L477.1 427.3L476.4 427.8L473.1 426.0L471.6 426.6L470.5 428.3L469.3 427.3L468.6 422.9L467.5 421.4L460.9 420.4L461.0 415.0L458.4 413.5L457.4 411.9L456.4 413.4L455.1 413.1L454.2 411.7L455.7 410.3L457.0 410.1L456.5 409.2L458.8 409.2L459.9 408.3L460.8 407.0L460.6 404.6L462.2 402.9L463.0 403.4L462.6 401.7L460.9 401.0L457.9 402.4L456.5 401.5L454.3 398.2L452.7 397.7L453.3 396.1L454.2 396.6L453.4 395.4L451.5 395.9L451.1 395.6L451.8 395.2L450.6 394.9L450.5 393.3L448.2 390.8L442.9 389.4L441.1 388.1L437.0 383.1L432.5 369.7L433.6 368.6L435.9 370.3L437.7 369.7L442.6 370.9L448.2 371.3L455.7 370.8L456.7 369.9L456.0 368.4L457.9 369.7L459.8 368.9L460.1 369.6L463.3 370.8L464.4 370.1L464.7 369.0L467.4 368.8L471.4 372.0L474.4 376.0L473.0 377.4L472.8 378.3L473.7 379.0L473.1 380.1L474.7 379.3L474.4 380.4L476.1 379.9L475.8 380.6L477.6 380.7L480.3 382.1L481.8 385.1L479.6 385.3L480.6 386.1L479.0 386.6L478.6 387.7L480.3 387.8L481.3 389.7L478.2 394.1L478.6 398.4L480.2 400.4L479.7 400.9L478.6 400.6L478.3 401.3L478.3 402.0L479.6 401.7L480.3 404.0L480.3 405.0L479.0 405.9L479.0 407.6L480.0 408.2L481.6 412.3L481.1 413.6L482.3 413.6L482.7 415.0L485.8 417.3L485.4 419.4L482.6 422.1L482.6 423.6L484.2 424.4L485.5 424.0L484.8 422.6L485.4 422.5L488.5 424.9L488.6 426.1ZM423.9 400.0L424.6 402.2L423.9 403.0L422.1 400.1L417.5 397.1L416.2 395.5L411.7 394.9L410.6 393.8L410.9 393.0L411.8 392.8L411.3 391.7L410.9 392.2L408.5 390.3L408.2 389.2L408.9 389.2L406.8 388.8L406.4 387.2L404.1 384.5L401.7 383.3L398.8 384.5L396.9 387.8L388.9 395.3L388.8 393.0L390.2 391.5L391.2 386.7L391.7 387.0L393.6 385.4L392.9 384.2L394.3 383.3L394.1 382.6L391.2 382.9L393.4 375.1L392.2 373.4L391.7 368.8L392.2 368.2L394.7 369.0L396.7 370.0L395.9 370.1L396.7 372.2L395.4 374.5L397.2 373.2L398.2 371.2L400.2 371.5L402.0 373.2L404.2 373.7L406.5 376.5L405.6 378.0L407.6 377.2L408.0 378.0L409.9 378.8L413.7 384.5L413.8 382.2L415.9 384.0L417.5 383.7L423.8 393.2L423.9 393.8L423.2 393.4L421.7 391.7L424.1 397.0L423.9 400.0ZM354.6 367.8L355.9 370.5L355.7 372.0L354.6 373.0L353.3 369.7L354.2 367.5L354.6 367.2L354.6 367.8ZM348.1 365.3L349.4 365.7L349.7 366.7L348.7 367.0L349.0 369.6L347.6 376.5L345.1 383.4L346.0 385.1L345.5 384.5L344.5 385.5L344.4 387.8L343.1 386.3L343.4 385.6L342.2 385.5L342.2 382.9L343.1 384.0L343.8 382.2L340.6 379.9L340.7 378.4L341.5 376.0L342.8 375.5L343.4 374.3L343.5 368.3L347.7 366.4L348.1 365.3ZM413.5 377.0L413.8 378.2L413.0 378.0L405.5 367.0L405.4 366.1L406.1 366.4L406.5 364.5L407.9 365.7L410.3 367.0L409.7 367.5L411.3 368.4L413.5 377.0ZM393.7 357.4L393.8 359.4L396.8 362.6L397.4 364.3L392.6 358.7L389.9 357.6L385.1 352.4L381.7 351.2L380.8 350.3L380.5 348.0L381.7 347.1L382.5 345.9L384.7 347.2L388.9 354.5L390.6 355.7L393.0 356.1L393.7 357.4ZM325.1 363.9L325.9 367.6L323.4 370.5L321.7 371.1L321.9 372.7L321.2 373.2L320.7 375.4L321.9 377.6L319.6 377.2L320.0 380.4L318.5 379.0L317.9 379.3L315.3 381.2L314.1 383.4L312.2 382.4L309.8 382.4L308.2 379.9L308.5 378.8L309.1 379.8L310.2 379.6L309.3 379.6L308.4 378.2L308.1 379.0L307.4 378.7L303.9 375.1L301.3 371.5L301.6 367.3L298.9 363.4L296.7 362.8L295.4 358.7L296.0 357.3L295.1 351.9L291.5 345.7L288.1 343.1L286.0 343.0L286.1 342.0L285.0 341.1L283.8 338.7L283.2 335.2L281.8 335.1L279.4 336.8L277.6 334.9L278.1 332.5L280.4 331.0L293.2 332.4L295.0 333.3L301.3 331.4L301.8 331.8L302.6 330.8L303.7 330.8L303.9 331.4L302.9 331.9L305.7 335.1L308.8 335.3L309.5 335.8L309.3 337.1L310.0 335.7L312.3 334.3L313.1 335.8L317.6 339.6L319.3 342.2L321.4 343.0L321.6 346.2L325.9 346.8L326.1 348.4L323.4 351.4L323.5 361.3L325.1 363.9ZM347.6 335.3L348.7 336.6L348.3 337.7L345.2 341.2L345.2 342.8L343.4 343.9L340.1 341.2L338.7 341.0L336.5 338.3L336.3 334.0L338.0 329.7L338.7 329.3L340.1 331.1L341.0 330.2L341.5 330.8L343.2 330.8L343.5 329.9L344.5 330.7L344.4 331.6L345.5 331.6L345.3 332.6L348.1 333.4L348.4 334.1L347.6 334.3L347.6 335.3ZM275.7 323.5L276.7 324.3L275.9 325.1L273.5 322.6L269.8 320.9L268.9 319.3L269.1 317.4L272.1 319.0L273.5 319.0L274.9 319.8L276.2 321.9L275.7 323.5ZM438.1 317.1L437.0 318.2L438.1 320.1L437.0 320.4L437.7 325.3L435.6 325.6L434.9 329.7L433.2 327.9L431.5 328.1L430.4 328.7L429.1 331.1L425.0 328.0L423.6 327.8L422.8 325.2L425.2 323.3L426.9 319.3L426.5 317.0L427.0 315.0L426.3 312.5L427.0 311.6L426.6 310.0L427.2 308.9L427.6 309.5L429.3 308.4L430.3 308.5L431.7 310.2L433.8 315.8L434.6 314.7L438.1 317.1ZM347.7 307.9L350.4 309.9L350.5 311.7L349.8 311.7L342.2 306.3L340.7 303.7L341.1 302.8L342.0 302.8L347.7 307.9ZM352.8 280.1L353.6 281.3L353.1 282.5L350.0 280.1L348.4 279.7L347.7 278.3L348.6 278.3L351.7 278.5L351.1 279.4L351.7 280.2L352.8 280.1ZM343.9 271.6L345.9 272.7L345.8 273.5L343.9 272.4L343.4 273.2L343.9 273.2L344.2 274.7L342.4 275.9L342.8 278.5L343.9 279.0L344.6 283.1L343.1 285.7L340.4 286.0L340.1 284.1L341.1 283.0L341.1 281.4L340.6 279.6L338.9 278.1L338.9 276.2L337.7 274.6L336.6 274.2L336.9 271.5L337.6 270.2L339.6 271.0L340.8 269.9L343.8 270.4L343.9 271.6ZM319.7 115.9L321.4 115.8L323.3 116.7L321.4 117.7L316.1 118.1L315.5 116.8L319.7 115.9ZM342.5 112.6L343.2 114.0L338.4 119.1L337.2 118.6L338.7 116.0L337.9 115.1L338.3 114.6L338.6 113.1L339.9 111.8L341.5 111.5L342.5 112.6ZM312.9 105.0L314.4 108.7L314.1 111.2L312.0 108.5L312.9 105.0ZM325.1 99.1L325.9 100.7L324.1 101.6L320.7 100.1L318.2 97.2L320.0 95.8L323.0 96.7L324.8 96.2L325.1 99.1ZM342.8 88.9L343.5 89.4L342.8 92.1L341.5 92.1L340.0 90.8L339.6 89.7L342.8 88.9ZM337.5 58.2L339.4 59.4L338.3 61.1L337.5 58.2ZM344.1 52.5L344.9 53.4L342.4 55.4L342.7 56.8L341.3 58.1L340.6 57.8L340.6 56.3L342.4 53.6L344.1 52.5ZM338.9 41.2L337.0 44.0L335.4 43.9L337.3 39.2L338.4 38.5L338.9 41.2ZM245.4 678.0L246.2 681.4L244.4 685.8L244.4 678.3L244.0 675.8L245.1 676.6L245.4 678.0ZM313.1 639.2L313.6 640.0L310.9 640.5L309.9 639.7L311.0 638.1L313.1 639.2ZM319.5 631.8L321.0 632.5L321.0 634.1L319.9 634.4L319.7 635.6L317.9 635.8L316.1 637.7L314.8 637.1L313.6 634.3L312.0 634.4L307.8 636.5L305.0 635.0L302.0 636.6L299.8 634.3L299.8 632.9L300.9 631.4L304.7 629.7L305.8 628.2L309.1 628.2L310.9 629.0L313.1 632.1L315.3 631.0L319.5 631.8ZM329.2 605.7L328.9 609.3L327.6 607.2L328.3 605.5L328.7 605.1L329.2 605.7ZM308.4 436.2L307.9 439.1L306.0 439.2L305.3 438.6L305.5 437.4L307.9 435.6L308.4 436.2ZM276.7 394.8L275.9 395.3L276.4 399.0L276.0 399.4L275.5 398.6L273.5 394.1L276.0 393.3L276.7 394.8ZM320.5 389.5L320.9 390.8L320.3 391.9L319.2 391.5L318.8 390.0L318.6 387.4L320.5 389.5ZM332.8 355.4L332.4 356.0L331.3 355.2L332.0 354.0L333.2 354.9L332.8 355.4ZM308.1 330.8L306.3 329.5L307.2 329.3L308.2 329.5L308.1 330.8ZM259.2 677.5L257.7 676.8L257.3 675.8L258.3 675.1L259.7 676.5L259.2 677.5ZM257.6 669.7L255.6 670.2L257.0 667.6L258.0 667.3L258.2 669.2L257.6 669.7ZM477.2 655.0L477.2 657.3L474.5 657.1L473.8 656.3L474.8 655.1L477.2 655.0ZM299.1 643.8L300.1 644.6L297.1 645.4L297.1 644.2L299.1 643.8ZM300.9 641.7L301.9 642.7L301.1 644.0L300.3 643.6L300.9 641.7ZM415.6 486.3L416.6 487.2L414.1 489.6L412.5 490.0L411.6 488.8L411.1 488.3L415.6 486.3ZM445.4 466.4L445.2 468.2L443.6 468.5L442.9 469.6L442.2 467.5L445.4 466.4ZM323.1 397.4L324.5 397.8L324.8 398.5L321.6 398.4L320.7 398.4L321.3 397.6L323.1 397.4ZM429.8 388.8L430.7 389.4L428.1 390.5L427.6 390.3L427.7 389.4L429.8 388.8ZM309.1 384.1L309.8 385.4L309.2 385.7L307.4 383.6L306.1 382.0L307.0 380.9L308.1 381.3L309.1 384.1ZM428.3 376.1L427.2 374.5L427.3 373.2L428.7 374.7L428.3 376.1ZM427.6 344.6L424.3 343.6L426.6 342.6L428.7 343.0L430.0 344.2L429.4 345.1L427.6 344.6ZM425.2 341.6L422.4 343.0L419.4 342.2L418.4 340.4L422.4 340.8L423.1 341.4L423.6 340.8L425.2 341.6ZM417.5 341.0L418.0 342.2L416.8 342.8L415.6 340.7L415.8 338.8L415.3 338.2L415.9 337.8L418.7 338.8L417.5 341.0ZM413.9 337.4L412.8 335.9L415.1 337.1L415.8 337.3L415.3 337.8L413.9 337.4ZM359.7 282.9L360.1 283.8L359.3 284.6L356.2 284.7L356.0 284.0L357.0 283.5L359.7 282.9ZM265.8 221.3L266.0 222.3L265.3 222.8L263.8 221.5L262.5 219.8L263.4 218.8L264.5 218.0L265.2 218.2L265.8 221.3Z";
+const px=lon=>(lon-113.2)*Math.cos(12.5*Math.PI/180)*40,py=lat=>(21.8-lat)*40;
+(function(){
+ let g="";for(let lon=114;lon<=126;lon+=2)g+=`<line class="grat" x1="${px(lon)}" x2="${px(lon)}" y1="0" y2="704"/><text class="gl" x="${px(lon)+3}" y="699">${lon}°E</text>`;
+ for(let lat=6;lat<=20;lat+=2)g+=`<line class="grat" x1="0" x2="547" y1="${py(lat)}" y2="${py(lat)}"/><text class="gl" x="3" y="${py(lat)-3}">${lat}°N</text>`;
+ const dots=S.slice().reverse().map(s=>`<g class="site t${s.tier}" tabindex="0" role="button" aria-label="${s.rank}. ${s.name}" data-r="${s.rank}">${s.rank<=3?`<circle class="pulse" cx="${px(s.lon)}" cy="${py(s.lat)}" r="7"/>`:""}<circle cx="${px(s.lon)}" cy="${py(s.lat)}" r="${s.tier===1?6.5:5}"/></g>`).join("");
+ const rose=`<g transform="translate(470,96)" fill="none" stroke="#5f8f93" stroke-width=".8"><circle r="34"/><circle r="26"/><path d="M0-40V40M-40 0H40M-24-24L24 24M-24 24L24-24"/><path d="M0-40L5 0L0 8L-5 0Z" fill="#a11d5c" stroke="none"/><text y="-44" text-anchor="middle" class="gl" stroke="none" style="font-size:11px">N</text></g>`;
+ $("chart").insertAdjacentHTML("beforeend",`<svg viewBox="0 0 547 704" role="img" aria-label="Chart of the Philippines with thirty candidate sites">${g}<path class="landp" d="${PH}"/>${rose}<text class="gl" x="60" y="330" style="font-size:17px;letter-spacing:.18em">West Philippine Sea</text><text class="gl" x="262" y="548" style="font-size:14px;letter-spacing:.18em">Sulu Sea</text><text class="gl" x="440" y="300" style="font-size:14px;letter-spacing:.18em">Philippine Sea</text>${dots}</svg>`);
+ const tip=$("tip"),box=$("chart");
+ box.querySelectorAll(".site").forEach(el=>{const s=S[+el.dataset.r-1];
+  const on=()=>{const r=el.getBoundingClientRect(),b=box.getBoundingClientRect();tip.textContent=s.rank+". "+s.name;tip.style.left=(r.left+r.width/2-b.left)+"px";tip.style.top=(r.top-b.top)+"px";tip.style.display="block"};
+  el.onmouseenter=on;el.onfocus=on;el.onmouseleave=el.onblur=()=>tip.style.display="none";
+  const go=()=>{show("map");pick(s.rank,true)};el.onclick=go;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
+})();
+
+/* fit */
+const boat=c=>`<svg viewBox="0 0 38 22"><path d="M2 9h34l-6 10H8z" fill="${c}"/><path d="M14 9V3h8v6" fill="none" stroke="${c}" stroke-width="2"/></svg>`;
+const shed=`<svg viewBox="0 0 38 22"><path d="M3 21V9l16-7 16 7v12z" fill="none" stroke="#15344b" stroke-width="2"/><path d="M13 21v-8h12v8" fill="#15344b"/></svg>`;
+$("boats").innerHTML=boat("#15344b").repeat(9)+boat("#a11d5c").repeat(2);$("sheds").innerHTML=shed.repeat(2);
+const FACTS=[["Coast","36,000 km","of coastline over more than 7,600 islands. In Batanes, 18,937 people lean on the port at Basco."],["Minerals","90%","of Philippine nickel exports go to China unprocessed. A February 2026 deal with Washington aims to process it at home, and plants on remote coasts need ports and power."],["Money","$400M","in US military financing, announced 18 November 2026, names critical infrastructure and drones as what it is for."],["Proof","April 2026","US Navy Seabees built a floating pier by hand in Cameroon to launch drone boats. Landfall sells that as a product."]];
+function fact(i){$("factchips").innerHTML=FACTS.map((f,k)=>`<button class="chip" aria-pressed="${k===i}" data-i="${k}">${f[0]}</button>`).join("");$("fact").innerHTML=`<div class="big">${FACTS[i][1]}</div><p class="say">${FACTS[i][2]}</p>`;$("factchips").querySelectorAll("button").forEach(b=>b.onclick=()=>fact(+b.dataset.i))}
+fact(0);
+
+/* problem */
+const FLASH=[["Pax Silica","90M litres","of water a day, the estimated need of a US-led tech hub north of Manila. More than 50 groups organized against it and thousands marched in November 2026. The fight was over unknown numbers, land, and who is in charge."],["Palawan","50 years","is how long the province banned new mining permits, in March 2025. Fishers called Oyster Bay a \"mini-naval base\" back in 2013."],["Batanes","100%","of the province is a protected landscape and seascape. Its capital's mayor said in 2024 that hosting US forces \"will make us a target\"."],["Tubbataha","2 years","is how long the US took to pay P87 million after a Navy ship destroyed 2,345 square metres of reef in 2013."],["The name","1898","is when the US annexed the Philippines. A company that says it makes territory, under a title that echoes Manifest Destiny, writes its critics' headline for them."]];
+const PROBS=["No buyer","Consent","Readiness"];let fl=0;
+function prob(i){$("probchips").innerHTML=PROBS.map((p,k)=>`<button class="chip" aria-pressed="${k===i}" data-i="${k}">${k+1}. ${p}</button>`).join("");
+ const h=[`<h3 style="font:italic 600 26px var(--serif)">The users are Philippine. The money is American.</h3><div class="two" style="margin-top:14px"><div><div class="small">Manila's 2027 modernization budget against its stated need</div><div class="bar"><b style="width:39%"></b></div><div class="small">P50 billion of P127 billion</div></div><p style="margin:0">A first buy gets paid for by the United States, through its embassy defense office in Manila, Indo-Pacific Command and the State Department. Nobody there has yet written a requirement for movable drone-boat support. Until someone does, there is nothing to fund.</p></div>`,
+ `<h3 style="font:italic 600 26px var(--serif)">Filipinos trust the US. They still fight projects on their shoreline.</h3><div class="small" style="margin-top:12px">Share who trust each country (Pulse Asia, December 2025)</div><div class="bar"><b style="width:82%"></b></div><div class="small">United States 82%</div><div class="bar"><b style="width:11%;background:var(--ink)"></b></div><div class="small" style="margin-bottom:18px">China 11%</div><div class="chips" id="flchips"></div><div id="fl"></div>`,
+ `<h3 style="font:italic 600 26px var(--serif)">The dock may not be ready to show.</h3><ul class="tight"><li>The job post for the engineer who owns the dock is still open.</li><li>No US government contract is visible, so a buyer has no price and no precedent.</li><li>The Pacific job posting asked for results by the end of 2026. That date has passed.</li></ul>`][i];
+ $("prob").innerHTML=h;$("probchips").querySelectorAll("button").forEach(b=>b.onclick=()=>prob(+b.dataset.i));if(i===1)flash(fl)}
+function flash(i){fl=i;$("flchips").innerHTML=FLASH.map((f,k)=>`<button class="chip" aria-pressed="${k===i}" data-i="${k}">${f[0]}</button>`).join("");$("fl").innerHTML=`<div class="big">${FLASH[i][1]}</div><p class="say">${FLASH[i][2]}</p>`;$("flchips").querySelectorAll("button").forEach(b=>b.onclick=()=>flash(+b.dataset.i))}
+prob(1);
+
+/* strategy */
+const MOVES=["Sell one product","Let Washington pay","Earn consent first","Prove it under a US flag","Leave minerals for last"];
+const TOG=[["Environment",["File for clearance at every site, even where exempt","No dredging, no reclamation, nothing fixed to coral or mangrove","Post a reef bond in the Philippines that pays in weeks"]],["Ownership",["Philippine title, Filipino crews, no US personnel stationed","Build and maintain with a Philippine partner","Bring Japan or Australia in as co-funders"]],["Shared benefit",["Pier and power go to typhoon response","Fishers' access guaranteed in writing","Community fund as a fixed share of the contract"]],["Process",["Village, town and provincial councils consulted first","Fishers and local groups on a monitoring team","Publish the footprint before any announcement"]]];
+let move=2,checked=new Set(),deal=10;
+function stage(){
+ $("steps").innerHTML=MOVES.map((m,k)=>`<button role="tab" aria-selected="${k===move}" data-i="${k}"><b>${k+1}</b>${m}</button>`).join("");
+ $("steps").querySelectorAll("button").forEach(b=>b.onclick=()=>{move=+b.dataset.i;stage()});
+ const st=$("stage");
+ if(move===0)st.innerHTML=`<h3>One node, not "infrastructure".</h3><p>A node launches, recovers, recharges and services drone boats from any sheltered shore. Philippine forces own it and can move it.</p><div class="kit"><span>Folding dock</span><span>SURGE Hub power</span><span>Communications kit</span><span>Spares and training</span><span>Field rep for a year</span></div><p class="small" style="margin-top:16px">First sites: Oyster Bay, then Quezon, then Batanes once the dock is proven in rough water. Subic is for training.</p>`;
+ if(move===1){st.innerHTML=`<h3>Size the deal. The route follows.</h3><p class="small">Drag to see how a deal of this size would be bought and whether Congress has to be told.</p><div class="big" id="dealv" style="font-size:48px;margin-top:10px"></div><input type="range" id="deal" min="2" max="120" step="1" value="${deal}" aria-label="Deal size in millions of dollars"><div class="scale"><span>$2M</span><span class="mid">$50M: Congress must be told</span><span>$120M</span></div><div class="out" id="out"></div><p class="small" id="dealnote" style="margin-top:12px"></p>`;$("deal").oninput=e=>{deal=+e.target.value;sizer()};sizer()}
+ if(move===2){st.innerHTML=`<h3>Tick what Landfall commits to before it lands.</h3><div class="meter"><b id="mb"></b></div><div class="verdict" id="verdict"></div><div class="tog">${TOG.map((g,gi)=>`<h4>${g[0]}</h4>`+g[1].map((t,ti)=>`<label><input type="checkbox" data-k="${gi}-${ti}" ${checked.has(gi+"-"+ti)?"checked":""}>${t}</label>`).join("")).join("")}</div><p class="small" style="margin-top:14px">The meter is an illustration of the argument, not a model. Each item borrows a Philippine law, practice or precedent.</p>`;st.querySelectorAll("input").forEach(c=>c.onchange=()=>{c.checked?checked.add(c.dataset.k):checked.delete(c.dataset.k);meter()});meter()}
+ if(move===3)st.innerHTML=`<h3>A US buyer first, then a Philippine one.</h3><p>One American unit buying one node, for Hawaii or for an exercise, gives Landfall a government price, a part number and a reference. Without those, every Philippine case starts from zero.</p><p>Then lend a node to a 2027 exercise in the Philippines. The after-action report becomes the requirement nobody has written.</p>`;
+ if(move===4)st.innerHTML=`<h3>The mineral upside is real. It is also what the opposition is organized against.</h3><p>Go in this order: defense, then typhoon response and island access, then mineral logistics. Stay out of Palawan mining entirely.</p><p>If Landfall ever supports mineral work, it should be by Philippine invitation, with a majority-Philippine partner, at a processing site and not a mine.</p>`;
+}
+function sizer(){const big=deal>=50,grant=deal<=20;$("dealv").textContent="$"+deal+" million";
+ $("out").innerHTML=`<div><small>How it is bought</small><b>${grant?"US grant case":"Financed government sale"}</b></div><div class="${big?"hot":""}"><small>Congress</small><b>${big?"30-day notification":"No notification"}</b></div><div><small>Paperwork clock</small><b>${grant?"About 60 days":big?"Up to 9 months":"Up to 8 months"}</b></div>`;
+ $("dealnote").textContent=deal<5?"Smaller than anything recent. Fine for a single demo node.":deal<=15?"The pilot zone. Four Tritons were valued at about $13 million, so this looks normal to the buyer.":grant?"Large for a first buy. Still under the line.":big?"This is the multi-site case. Brief the foreign affairs committees early, because holds happen before the formal notice.":"Scale-up territory: Manila sends a formal request through the US embassy and the US Navy runs the case."}
+function meter(){const n=checked.size;$("mb").style.width=(n/12*100)+"%";$("mb").style.background=n<4?"var(--mag)":n<8?"var(--amber)":"var(--green)";$("verdict").textContent=n+" of 12: "+(n<4?"this is how Pax Silica went":n<8?"tolerated, and one incident from trouble":n<11?"accepted":"invited back")}
+stage();
+
+/* roadmap */
+const PHASES=[["Qualify","Dec 2026 to Jan 2027","Classify each product for export. Confirm the dock is real. Pick the buying route.","Export counsel and Landfall's own engineers.","Gate 1: pursue only if the product is ready to demo."],["Shape","Feb to Mar 2027","Get a US requirement written. Open talks with the provinces at the same time.","The Commercial Service in Manila, the embassy's defense office (JUSMAG), Task Force Philippines, Indo-Pacific Command, then provincial councils in Palawan.","Gate 2: a US requirement exists in draft."],["Prove","Apr to Jun 2027","Lend a node to an exercise. Demo at Subic. Publish the footprint sheet.","The Navy's drone-boat unit and Marine coastal defense staff. Last year's big exercise ran 20 April to 8 May.","Gate 3: the funding line and route are chosen."],["Case","Jul to Sep 2027","File the grant case or formal request. File environmental clearances. Sign a Philippine partner.","State and DSCA, the Navy's international office, Palawan's council. The Mutual Defense Board meets in August and sets 2028 activities.","Gate 4: the bid decision. This is what the job posting measures."],["Close","Oct 2027 to Mar 2028","Award, delivery to Oyster Bay, and turnover to the Armed Forces of the Philippines.","Everyone above, plus the fishers' association at the site.","Finish before the May 2028 national election."]];
+let ph=1;
+function track(){$("track").innerHTML=PHASES.map((p,k)=>`<button role="tab" aria-selected="${k===ph}" data-i="${k}"><b>${k+1}. ${p[0]}</b><small>${p[1]}</small>${k<4?`<i class="${k===3?"key4":""}"></i>`:""}</button>`).join("");
+ $("track").querySelectorAll("button").forEach(b=>b.onclick=()=>{ph=+b.dataset.i;track()});const p=PHASES[ph];
+ $("phase").innerHTML=`<h3>${p[2]}</h3><div class="two" style="margin-top:16px"><div><div class="small">Who to see</div><p style="margin:4px 0 0">${p[3]}</p></div><div><div class="small">Before moving on</div><p style="margin:4px 0 0;font-weight:600;color:var(--mag)">${p[4]}</p></div></div>`;$("phase").style.minHeight="0"}
+track();
+
+/* risks */
+const RISKS=[["The dock is not ready to demo.","Lead with the power unit alone and hold the dock for a later event. A failed demo costs more than a late one.","Landfall's to fix"],["A backlash forms before the consent work is done.","No public announcement until local councils are briefed and the footprint sheet is out.","Landfall's to fix"],["No US contract stands behind the product.","Make a US purchase the gate before any Philippine case.",""],["Nobody writes the requirement.","Treat that as the whole job of the first quarter.",""],["The money arrives smaller or later.","Congress funded at least $100 million of a $500 million ceiling this year. Keep the pilot small enough to ride inside a drone tranche.",""],["The boat maker bundles its own support.","MARTAC supplies the boats and opened a Subic center in November 2026. Offer to team before competing.",""],["Manila's politics shift.","The modernization law lapses in 2027 and a new president arrives in mid-2028. Sign in 2027 and do not depend on Philippine funds.",""]];
+$("risklist").innerHTML=RISKS.map((r,k)=>`<button class="risk" aria-expanded="${k===0}"><b>${k+1}</b><span>${r[0]}</span><em>${r[2]}</em></button><div class="fix">${r[1]}</div>`).join("");
+document.querySelectorAll(".risk").forEach(b=>b.onclick=()=>b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")!=="true"));
+
+/* rail */
+const secs=[...document.querySelectorAll(".ch")],links=[...document.querySelectorAll("#rail a")];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-30% 0px -60% 0px"});secs.forEach(s=>io.observe(s));
+
+/* views and map */
 let map,markers={},sel=null,filter=0;
-function show(v){
-  document.querySelectorAll(".view").forEach(e=>e.hidden=e.id!=="v-"+v);
-  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
-  if(v==="map"){initMap();setTimeout(()=>map&&map.invalidateSize(),60)}
-  if(location.hash.slice(1)!==v&&(v==="map"||location.hash==="#map"))history.replaceState(null,"",v==="map"?"#map":"#");
-  window.scrollTo(0,0);
-}
-document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>show(b.dataset.v));
-document.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.go)});
-
-function icon(s){return L.divIcon({className:"",html:`<div class="pin c${s.tier}">${s.rank}</div>`,iconSize:[26,26],iconAnchor:[13,13]})}
-function initMap(){
-  if(map||typeof L==="undefined")return;
-  map=L.map("map",{scrollWheelZoom:true});map.fitBounds(L.latLngBounds(S.map(s=>[s.lat,s.lon])).pad(0.06));
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:14,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
-  S.forEach(s=>{markers[s.rank]=L.marker([s.lat,s.lon],{icon:icon(s),title:s.name}).addTo(map).on("click",()=>pick(s.rank,false))});
-}
-function visible(s){return filter===0||s.tier===filter}
-function draw(){
-  document.getElementById("filters").innerHTML=["All 30",...Object.values(TIERS)].map((t,i)=>`<button class="${i===filter?"on":""}" data-f="${i}">${t}</button>`).join("");
-  document.querySelectorAll("#filters button").forEach(b=>b.onclick=()=>{filter=+b.dataset.f;draw()});
-  document.getElementById("list").innerHTML=S.filter(visible).map(s=>`<div class="row ${sel===s.rank?"sel":""}" data-r="${s.rank}"><div class="pin c${s.tier}">${s.rank}</div><div><b>${s.name}</b><small>${s.place}</small></div><span class="dot ${s.consent}" title="Consent difficulty: ${s.consent}"></span></div>`).join("");
-  document.querySelectorAll(".row").forEach(r=>r.onclick=()=>pick(+r.dataset.r,true));
-  if(map)S.forEach(s=>{const m=markers[s.rank];visible(s)?m.addTo(map):m.remove()});
-  const s=S.find(x=>x.rank===sel);
-  document.getElementById("detail").innerHTML=s?`<h3>${s.rank}. ${s.name}</h3><div class="where">${s.place}</div><span class="tag c${s.tier}" style="color:#fff">${TIERS[s.tier]}</span><span class="tag" style="background:var(--bg)">Consent: ${s.consent}</span><p><b>Why here.</b> ${s.why}</p><p><b>Consent.</b> ${s.note}</p>`:`<b>Pick a site</b> on the map or in the list to see why it ranks where it does and what consent will take.`;
-}
-function pick(r,fly){sel=r;draw();const s=S.find(x=>x.rank===r);if(map&&fly)map.flyTo([s.lat,s.lon],Math.max(map.getZoom(),8),{duration:.6});const el=document.querySelector(".row.sel");if(el&&!fly)el.scrollIntoView({block:"nearest"})}
-draw();
-if(location.hash==="#map")show("map");
+function show(v){document.querySelectorAll(".view").forEach(e=>e.hidden=e.id!=="v-"+v);document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
+ if(v==="map"){initMap();setTimeout(()=>{if(map){map.invalidateSize();if(!sel)map.fitBounds(L.latLngBounds(S.map(s=>[s.lat,s.lon])).pad(0.06))}},60)}
+ history.replaceState(null,"",v==="map"?"#map":location.pathname);window.scrollTo(0,0)}
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>show(b.dataset.v));
+document.querySelectorAll("[data-go]").forEach(a=>a.onclick=()=>show(a.dataset.go));
+document.querySelectorAll("[data-jump]").forEach(a=>a.onclick=()=>$(a.dataset.jump).scrollIntoView());
+function initMap(){if(map||typeof L==="undefined")return;map=L.map("map");map.fitBounds(L.latLngBounds(S.map(s=>[s.lat,s.lon])).pad(0.06));
+ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:14,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+ S.forEach(s=>{markers[s.rank]=L.marker([s.lat,s.lon],{icon:L.divIcon({className:"",html:`<div class="pin c${s.tier}">${s.rank}</div>`,iconSize:[26,26],iconAnchor:[13,13]}),title:s.name}).addTo(map).on("click",()=>pick(s.rank,false))});draw()}
+const vis=s=>filter===0||s.tier===filter;
+function draw(){$("filters").innerHTML=["All 30",...Object.values(TIERS)].map((t,i)=>`<button class="chip" aria-pressed="${i===filter}" data-f="${i}">${t}</button>`).join("");
+ $("filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{filter=+b.dataset.f;draw()});
+ $("list").innerHTML=S.filter(vis).map(s=>`<div class="row ${sel===s.rank?"sel":""}" data-r="${s.rank}"><div class="pin c${s.tier}">${s.rank}</div><div>${s.name}<small>${s.place}</small></div><span class="dot ${s.consent}" title="Consent difficulty: ${s.consent}"></span></div>`).join("");
+ $("list").querySelectorAll(".row").forEach(r=>r.onclick=()=>pick(+r.dataset.r,true));
+ if(map)S.forEach(s=>{const m=markers[s.rank];vis(s)?m.addTo(map):m.remove()});
+ const s=S.find(x=>x.rank===sel);
+ $("detail").innerHTML=s?`<h3>${s.rank}. ${s.name}</h3><div class="where">${s.place}</div><span class="tag">${TIERS[s.tier]}</span><span class="tag">Consent: ${s.consent.toLowerCase()} difficulty</span><p><b>Why here.</b> ${s.why}</p><p><b>Consent.</b> ${s.note}</p>`:`Pick a site on the map or in the list to see why it ranks where it does and what consent will take.`}
+function pick(r,fly){sel=r;if(!vis(S[r-1]))filter=0;draw();const s=S[r-1];if(map&&fly)map.flyTo([s.lat,s.lon],Math.max(map.getZoom(),8),{duration:.6});const el=document.querySelector(".row.sel");if(el)el.scrollIntoView({block:"nearest"})}
+draw();if(location.hash==="#map")show("map");
 </script>
 </body>
 </html>
